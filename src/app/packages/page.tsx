@@ -5,7 +5,9 @@ import Footer from "@/components/Footer";
 import Navbar from "@/common/Navbar";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import SocialMediaPlans from "@/components/packages/SocialMediaPlans";
+import SocialMediaPlans, {
+  whatsappLink,
+} from "@/components/packages/SocialMediaPlans";
 
 const partners = [
   { name: "Flipkart", src: "/images/flipkart.png" },
@@ -1078,9 +1080,16 @@ export default function MarketingPricingPage() {
                                 </button>
                               </div>
                             )}
-                            <button className="w-full py-2.5 rounded-xl bg-[#80e01a] text-[#1a3700] font-bold text-xs uppercase tracking-wider hover:shadow-[0_0_20px_rgba(155,254,61,0.35)] transition-all cursor-pointer">
+                            <a
+                              href={whatsappLink(
+                                `Hi GrowthZee! I'm interested in the ${pkg.name} plan. Please share the next steps.`,
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block text-center w-full py-2.5 rounded-xl bg-[#80e01a] text-[#1a3700] font-bold text-xs uppercase tracking-wider hover:shadow-[0_0_20px_rgba(155,254,61,0.35)] transition-all cursor-pointer"
+                            >
                               Choose Plan
-                            </button>
+                            </a>
                           </div>
                         </div>
                       );

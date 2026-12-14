@@ -88,6 +88,12 @@ const everyPlanIncludes = [
   },
 ];
 
+export const WHATSAPP_NUMBER = "919963832825";
+
+export function whatsappLink(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   show: { opacity: 1, y: 0 },
@@ -290,7 +296,12 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
           />
         </button>
 
-        <button
+        <a
+          href={whatsappLink(
+            `Hi GrowthZee! I'm interested in the ${plan.tier} Social Media plan (₹${plan.price}/month) - ${plan.reels} Reels, ${plan.posts} Creative Posts, ${plan.carousels} Carousels. Please share the next steps.`,
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
           className={`mt-auto flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-xs font-bold uppercase tracking-widest transition-all cursor-pointer ${
             featured
               ? "bg-[#9bfe3d] text-[#1a3700] hover:shadow-[0_0_30px_rgba(155,254,61,0.45)]"
@@ -299,7 +310,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
         >
           Choose Plan
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </button>
+        </a>
       </div>
     </motion.div>
   );
@@ -402,9 +413,16 @@ export default function SocialMediaPlans() {
             Get a custom social media plan built around your brand, content
             volume and growth goals.
           </p>
-          <button className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-widest text-black transition-all hover:gap-4 hover:bg-[#9bfe3d] cursor-pointer">
+          <a
+            href={whatsappLink(
+              "Hi GrowthZee! I'm looking for a custom Social Media Management plan for my brand. Please get in touch.",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-widest text-black transition-all hover:gap-4 hover:bg-[#9bfe3d] cursor-pointer"
+          >
             Talk to an expert <ArrowRight className="h-4 w-4" />
-          </button>
+          </a>
         </motion.div>
       </div>
 
