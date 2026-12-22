@@ -1,8 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { Calendar, User, Clock } from "lucide-react";
+import { ArrowUpRight, Calendar, User, Clock } from "lucide-react";
 import { useState } from "react";
 
 interface BlogCardProps {
@@ -68,65 +67,47 @@ export function BlogCard({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="group bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden hover:bg-white/20 transition-all duration-300 border border-white/20"
+    <Link
+      href={`/blogs/${slug}`}
+      className="gp-media-card blogs-card goods-reveal"
+      style={{ transitionDelay: `${(index % 3) * 80}ms` }}
     >
-      <Link href={`/blogs/${slug}`}>
-        <div className="aspect-video overflow-hidden relative">
-          {imageLoading && (
-            <div className="absolute inset-0 bg-gray-200 animate-pulse flex items-center justify-center">
-              <div className="text-gray-400 text-sm">Loading...</div>
-            </div>
-          )}
-          <img
-            src={getImageSrc() || "/placeholder.svg"}
-            alt={title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            onError={handleImageError}
-            onLoad={handleImageLoad}
-            style={{ display: imageLoading ? "none" : "block" }}
-          />
+      <div className="blogs-card-media">
+        {imageLoading && <div className="blogs-card-loading">Loading...</div>}
+        <img
+          src={getImageSrc() || "/placeholder.svg"}
+          alt={title}
+          onError={handleImageError}
+          onLoad={handleImageLoad}
+          style={{ display: imageLoading ? "none" : "block" }}
+        />
+      </div>
+
+      <div className="gp-media-caption blogs-card-caption">
+        <div className="blogs-card-meta">
+          <span>
+            <Calendar size={13} />
+            {formatDate(date)}
+          </span>
+          <span>
+            <Clock size={13} />
+            {readingTime} min read
+          </span>
         </div>
 
-        <div className="p-6">
-          {/* Meta information */}
-          <div className="flex items-center space-x-4 text-sm text-white/70 mb-3">
-            <div className="flex items-center">
-              <Calendar className="w-4 h-4 mr-1" />
-              {formatDate(date)}
-            </div>
-            <div className="flex items-center">
-              <Clock className="w-4 h-4 mr-1" />
-              {readingTime} min read
-            </div>
-          </div>
+        <h3>{title}</h3>
+        <p>{description}</p>
 
-          {/* Title */}
-          <h3 className="text-xl font-bold text-white mb-3 group-hover:text-[#80e01a] transition-colors line-clamp-2">
-            {title}
-          </h3>
-
-          {/* Description */}
-          <p className="text-white/80 mb-4 line-clamp-3 leading-relaxed">
-            {description}
-          </p>
-
-          {/* Author */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center text-sm text-white/70">
-              <User className="w-4 h-4 mr-1" />
-              {author}
-            </div>
-
-            <span className="text-[#80e01a] font-medium text-sm group-hover:text-[#80e01a]/80 transition-colors">
-              Read more →
-            </span>
-          </div>
+        <div className="blogs-card-foot">
+          <span>
+            <User size={13} />
+            {author}
+          </span>
+          <span className="product-tag">
+            Read more <ArrowUpRight size={12} />
+          </span>
         </div>
-      </Link>
-    </motion.div>
+      </div>
+    </Link>
   );
 }

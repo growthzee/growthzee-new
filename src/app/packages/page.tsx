@@ -1,13 +1,21 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect, useRef } from "react";
 import Footer from "@/components/Footer";
 import Navbar from "@/common/Navbar";
-import { motion } from "framer-motion";
 import Image from "next/image";
-import SocialMediaPlans, {
-  whatsappLink,
-} from "@/components/packages/SocialMediaPlans";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Asterisk,
+  ChevronDown,
+  Download,
+} from "lucide-react";
+import SocialMediaPlans from "@/components/packages/SocialMediaPlans";
+import { whatsappLink } from "@/lib/whatsapp";
+import { PageCover, callLink } from "@/components/goods";
+import "./packages.css";
 
 const partners = [
   { name: "Flipkart", src: "/images/flipkart.png" },
@@ -703,358 +711,285 @@ export default function MarketingPricingPage() {
     touchEnd.current = 0;
   };
 
+  const isMobile = () =>
+    typeof window !== "undefined" && window.innerWidth < 768;
+
+  const renderCarouselHead = (
+    index: number,
+    setIndex: (n: number) => void,
+    total: number,
+    label: string,
+  ) => {
+    const maxOffset = isMobile() ? 1 : 3;
+    return (
+      <div className="packages-carousel-head">
+        <span className="gp-muted">
+          Showing {index + 1} -{" "}
+          {isMobile() ? index + 1 : Math.min(index + 3, total)} of {total}{" "}
+          {label}
+        </span>
+        <div>
+          <button
+            onClick={() => index > 0 && setIndex(index - 1)}
+            disabled={index === 0}
+            className="gz-b gz-b-outline gz-b-icon"
+            aria-label="Previous plans"
+          >
+            <ArrowLeft size={16} />
+          </button>
+          <button
+            onClick={() => index < total - maxOffset && setIndex(index + 1)}
+            disabled={index >= total - maxOffset}
+            className="gz-b gz-b-outline gz-b-icon"
+            aria-label="Next plans"
+          >
+            <ArrowRight size={16} />
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  const trackTransform = (index: number) =>
+    isMobile()
+      ? `translateX(-${index * 89}vw)`
+      : `translateX(-${index * (100 / 3 + 0.65)}%)`;
+
   return (
     <>
       <Navbar />
 
-      <div className="blueprint-grid min-h-screen bg-black text-[#e5e2e1] antialiased overflow-x-hidden selection:bg-primary selection:text-black">
-        <link
-          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          rel="stylesheet"
-        />
+      <div className="goods-page">
+        <main>
+          <PageCover
+            kicker="Trusted by 500+ fast-growing brands"
+            breadcrumb="Home / Packages"
+            title={
+              <>
+                Digital Marketing Packages That <em>Actually</em> Grow Your
+                Business
+              </>
+            }
+            description="Whether you're a startup, local business, D2C brand, or enterprise, choose a growth package designed to generate leads, increase sales, and maximize ROI."
+            clip={3} variant="split"
+            primary={{ label: "Get Free Consultation", href: callLink }}
+            secondary={{ label: "Compare Packages", href: "#pricing-section" }}
+          />
 
-        <main className="pt-24 md:pt-32">
-          {/* Hero Section */}
-          <section className="max-w-[1280px] mx-auto px-4 md:px-8 py-12 md:py-20 text-center transition-all duration-700">
-            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#00F0FF]/10 border border-[#00F0FF]/20 text-[#00F0FF] font-mono text-[10px] md:text-xs tracking-wider mb-4 md:mb-6">
-              <span className="material-symbols-outlined text-[14px]">
-                bolt
-              </span>
-              TRUSTED BY 500+ FAST-GROWING BRANDS
-            </div>
-            <h1 className="font-sans font-extrabold text-3xl sm:text-5xl md:text-[80px] sm:leading-tight leading-none max-w-4xl mx-auto mb-6 md:mb-8 bg-gradient-to-r from-white via-[#bfcab0] to-white/50 bg-clip-text text-transparent">
-              Digital Marketing Packages That{" "}
-              <span className="text-[#9bfe3d] italic font-normal">
-                Actually
-              </span>{" "}
-              Grow Your Business
-            </h1>
-            <p className="font-sans text-lg md:text-xl text-[#bfcab0] max-w-2xl mx-auto mb-8 md:mb-12 leading-relaxed">
-              Whether you're a startup, local business, D2C brand, or
-              enterprise, choose a growth package designed to generate leads,
-              increase sales, and maximize ROI.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
-              <button className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#80e01a] text-[#1a3700] font-bold text-base md:text-lg hover:shadow-[0_0_40px_rgba(155,254,61,0.5)] transition-all flex items-center justify-center gap-2">
-                Get Free Consultation
-                <span className="material-symbols-outlined">arrow_forward</span>
-              </button>
-              <button className="w-full sm:w-auto px-8 py-3.5 rounded-full border border-white/20 text-white font-bold text-base md:text-lg hover:bg-white/10 transition-all">
-                Compare Packages
-              </button>
-            </div>
-          </section>
-
-          {/* Trust Bar Section */}
-          <div className="flex w-full overflow-hidden mask-gradient pb-6">
-            <motion.div
-              className="flex gap-14 sm:gap-20 items-center whitespace-nowrap"
-              initial={{ x: 0 }}
-              animate={{ x: "-50%" }}
-              transition={{
-                duration: 60,
-                ease: "linear",
-                repeat: Number.POSITIVE_INFINITY,
-                repeatType: "loop",
-              }}
-              style={{ width: "fit-content" }}
-            >
-              {repeatedPartners.map((partner, index) => (
-                <div
-                  key={index}
-                  className="relative h-20 sm:h-28 w-auto flex-shrink-0 group flex items-center justify-center"
-                >
+          {/* Trust bar */}
+          <section className="gp-section-tight packages-partners" aria-label="Platforms we grow brands on">
+            <div className="gp-marquee">
+              <div className="gp-marquee-track">
+                {repeatedPartners.map((partner, index) => (
                   <Image
+                    key={index}
                     src={partner.src}
                     alt={partner.name}
                     width={0}
                     height={0}
-                    sizes="100vw"
-                    className="w-auto h-full object-contain filter grayscale opacity-60 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100"
+                    sizes="200px"
+                    className="packages-partner"
                   />
-                </div>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* Pricing Engine Section */}
-          <section
-            className="py-12 md:py-24 px-4 md:px-8 max-w-[1280px] mx-auto"
-            id="pricing-section"
-          >
-            <div className="flex flex-col items-center mb-10 md:mb-16">
-              <div className="inline-flex p-1 rounded-full bg-white/5 border border-white/10 mb-8 md:mb-12 overflow-x-auto max-w-full no-scrollbar">
-                <button
-                  onClick={() => setActiveTab("smm")}
-                  className={`px-4 md:px-8 py-2.5 md:py-3 rounded-full font-mono text-xs md:text-sm transition-all whitespace-nowrap ${activeTab === "smm" ? "bg-[#80e01a] text-[#1a3700] font-bold shadow-lg" : "text-[#bfcab0] hover:text-[#e5e2e1]"}`}
-                >
-                  Social Media
-                </button>
-                <button
-                  onClick={() => setActiveTab("performance")}
-                  className={`px-4 md:px-8 py-2.5 md:py-3 rounded-full font-mono text-xs md:text-sm transition-all whitespace-nowrap ${activeTab === "performance" ? "bg-[#80e01a] text-[#1a3700] font-bold shadow-lg" : "text-[#bfcab0] hover:text-[#e5e2e1]"}`}
-                >
-                  Performance
-                </button>
-                <button
-                  onClick={() => setActiveTab("full-suite")}
-                  className={`px-4 md:px-8 py-2.5 md:py-3 rounded-full font-mono text-xs md:text-sm transition-all whitespace-nowrap ${activeTab === "full-suite" ? "bg-[#80e01a] text-[#1a3700] font-bold shadow-lg" : "text-[#bfcab0] hover:text-[#e5e2e1]"}`}
-                >
-                  Growth Suite
-                </button>
-                <button
-                  onClick={() => setActiveTab("service")}
-                  className={`px-4 md:px-8 py-2.5 md:py-3 rounded-full font-mono text-xs md:text-sm transition-all whitespace-nowrap ${activeTab === "service" ? "bg-[#80e01a] text-[#1a3700] font-bold shadow-lg" : "text-[#bfcab0] hover:text-[#e5e2e1]"}`}
-                >
-                  Services
-                </button>
+                ))}
               </div>
-              <h2 className="text-2xl md:text-5xl font-bold text-center mb-3 md:mb-4">
-                Choose Your Growth Velocity
-              </h2>
-              <p className="text-[#bfcab0] text-xs md:text-sm text-center max-w-xl">
-                Flexible plans designed for different stages of business
-                maturity and aggressive scaling goals.
-              </p>
             </div>
+          </section>
 
-            {/* SMM Tab View Content */}
-            {activeTab === "smm" && (
-              <div className="w-full animate-fadeIn">
-                <SocialMediaPlans />
-
-                {/* Sub-sections layout blocks matching key performance tabs */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1280px] mx-auto mb-8">
-                  <div className="p-5 md:p-6 rounded-xl bg-white/3 border border-white/5">
-                    <h4 className="text-xs md:text-sm font-mono text-[#9bfe3d] uppercase tracking-widest mb-4">
-                      🚀 Client Onboarding Process
-                    </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] text-[#bfcab0]">
-                      {[
-                        "Step 1: 100% Advance Payment",
-                        "Step 2: Master Service Agreement (MSA)",
-                        "Step 3: Instagram & Facebook Access",
-                        "Step 4: Deep Brand & Competitor Discussion",
-                        "Step 5: Content Calendar Preparation",
-                        "Step 6: Client Approval Loop",
-                        "Step 7: Production (Reels, Carousels)",
-                        "Step 8: Publishing & Monitoring",
-                      ].map((step, idx) => (
-                        <div key={idx} className="flex items-start gap-2">
-                          <span className="text-[#9bfe3d] font-mono shrink-0">
-                            ✓
-                          </span>
-                          <span>{step}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="p-5 md:p-6 rounded-xl bg-white/3 border border-white/5">
-                    <h4 className="text-xs md:text-sm font-mono text-[#9bfe3d] uppercase tracking-widest mb-4">
-                      🤝 Why GrowthZee?
-                    </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] text-[#bfcab0]">
-                      {[
-                        "Dedicated Account Manager",
-                        "Professional Creative Team",
-                        "Monthly Content Strategy",
-                        "Consistent Brand Voice",
-                        "Premium Design Architecture",
-                        "Transparent Workflow Logs",
-                        "Business-Focused Approach",
-                        "Strict Timely Delivery",
-                      ].map((val, idx) => (
-                        <div key={idx} className="flex items-center gap-2">
-                          <span className="material-symbols-outlined text-[#9bfe3d] text-[14px]">
-                            check_circle
-                          </span>
-                          <span>{val}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+          {/* Pricing engine */}
+          <section className="gp-section" id="pricing-section">
+            <div className="gp-inner">
+              <div className="packages-tabs-wrap">
+                <div className="gp-tabs" role="tablist">
+                  {(
+                    [
+                      ["smm", "Social Media"],
+                      ["performance", "Performance"],
+                      ["full-suite", "Growth Suite"],
+                      ["service", "Services"],
+                    ] as const
+                  ).map(([key, label]) => (
+                    <button
+                      key={key}
+                      role="tab"
+                      aria-selected={activeTab === key}
+                      onClick={() => setActiveTab(key)}
+                      className={activeTab === key ? "active" : ""}
+                    >
+                      {label}
+                    </button>
+                  ))}
                 </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1280px] mx-auto">
-                  <div className="p-5 md:p-6 rounded-xl bg-red-500/5 border border-red-500/10">
-                    <h4 className="text-xs md:text-sm font-mono text-red-400 uppercase tracking-widest mb-3">
-                      ❌ Not Included (Available as Add-ons)
-                    </h4>
-                    <ul className="grid grid-cols-2 gap-2 text-[11px] text-[#bfcab0]">
-                      {[
-                        "Product Photoshoot",
-                        "Model Shoot",
-                        "UGC Video Production",
-                        "Paid Advertising",
-                        "Influencer Marketing",
-                        "Video Shoot",
-                        "Advanced Motion Graphics",
-                        "Website Development",
-                      ].map((item, i) => (
-                        <li key={i} className="flex items-center gap-2">
-                          <span className="text-red-500/60 shrink-0">✕</span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="p-5 md:p-6 rounded-xl bg-white/3 border border-white/5">
-                    <h4 className="text-xs md:text-sm font-mono text-amber-400 uppercase tracking-widest mb-3">
-                      📌 Important Terms
-                    </h4>
-                    <ul className="space-y-1 text-[11px] text-[#bfcab0]">
-                      <li>• 100% Advance Payment execution framework.</li>
-                      <li>• 18% GST Applicable uniformly on the invoices.</li>
-                      <li>
-                        • Content Production cycles require explicit Client
-                        Approval prior to scheduling updates.
-                      </li>
-                      <li>
-                        • Organic growth is scaling systematically dependent on
-                        platform algorithms & audience consistency benchmarks.
-                      </li>
-                    </ul>
-                  </div>
+                <div className="gp-eyebrow">
+                  <Asterisk />
+                  Packages
                 </div>
+                <h2 className="gp-h2 goods-reveal">
+                  Choose Your Growth <em>Velocity</em>
+                </h2>
+                <p className="gp-lead gp-muted" style={{ maxWidth: 560 }}>
+                  Flexible plans designed for different stages of business
+                  maturity and aggressive scaling goals.
+                </p>
               </div>
-            )}
 
-            {/* Performance Marketing Managed Slider view */}
-            {activeTab === "performance" && (
-              <div className="w-full relative">
-                <div className="flex justify-between items-center mb-4 md:mb-6 max-w-[1280px] mx-auto">
-                  <span className="text-[11px] md:text-xs font-mono text-[#bfcab0]">
-                    Showing {performanceIndex + 1} -{" "}
-                    {typeof window !== "undefined" && window.innerWidth < 768
-                      ? performanceIndex + 1
-                      : Math.min(
-                          performanceIndex + 3,
-                          performancePlans.length,
-                        )}{" "}
-                    of {performancePlans.length} Strategic Channels
-                  </span>
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() =>
-                        performanceIndex > 0 &&
-                        setPerformanceIndex(performanceIndex - 1)
-                      }
-                      disabled={performanceIndex === 0}
-                      className="w-8 h-9 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white disabled:opacity-20 hover:bg-white/10 transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-[18px]">
-                        arrow_back
-                      </span>
-                    </button>
-                    <button
-                      onClick={() =>
-                        performanceIndex <
-                          performancePlans.length -
-                            (typeof window !== "undefined" &&
-                            window.innerWidth < 768
-                              ? 1
-                              : 3) && setPerformanceIndex(performanceIndex + 1)
-                      }
-                      disabled={
-                        performanceIndex >=
-                        performancePlans.length -
-                          (typeof window !== "undefined" &&
-                          window.innerWidth < 768
-                            ? 1
-                            : 3)
-                      }
-                      className="w-8 h-9 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white disabled:opacity-20 hover:bg-white/10 transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-[18px]">
-                        arrow_forward
-                      </span>
-                    </button>
+              {/* SMM tab */}
+              {activeTab === "smm" && (
+                <div>
+                  <SocialMediaPlans />
+
+                  <div className="packages-blocks">
+                    <div className="gp-card goods-reveal">
+                      <div className="gp-card-num">
+                        <span>[01]</span>
+                      </div>
+                      <h3 style={{ marginBottom: 18 }}>
+                        🚀 Client Onboarding Process
+                      </h3>
+                      <ul className="gp-list">
+                        {[
+                          "Step 1: 100% Advance Payment",
+                          "Step 2: Master Service Agreement (MSA)",
+                          "Step 3: Instagram & Facebook Access",
+                          "Step 4: Deep Brand & Competitor Discussion",
+                          "Step 5: Content Calendar Preparation",
+                          "Step 6: Client Approval Loop",
+                          "Step 7: Production (Reels, Carousels)",
+                          "Step 8: Publishing & Monitoring",
+                        ].map((step, idx) => (
+                          <li key={idx}>{step}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="gp-card gp-card-lime goods-reveal" style={{ transitionDelay: "80ms" }}>
+                      <div className="gp-card-num">
+                        <span>[02]</span>
+                      </div>
+                      <h3 style={{ marginBottom: 18 }}>🤝 Why GrowthZee?</h3>
+                      <ul className="gp-list">
+                        {[
+                          "Dedicated Account Manager",
+                          "Professional Creative Team",
+                          "Monthly Content Strategy",
+                          "Consistent Brand Voice",
+                          "Premium Design Architecture",
+                          "Transparent Workflow Logs",
+                          "Business-Focused Approach",
+                          "Strict Timely Delivery",
+                        ].map((val, idx) => (
+                          <li key={idx}>{val}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="gp-card goods-reveal">
+                      <div className="gp-card-num">
+                        <span>[03]</span>
+                      </div>
+                      <h3 style={{ marginBottom: 18 }}>
+                        ❌ Not Included (Available as Add-ons)
+                      </h3>
+                      <ul className="gp-list packages-x">
+                        {[
+                          "Product Photoshoot",
+                          "Model Shoot",
+                          "UGC Video Production",
+                          "Paid Advertising",
+                          "Influencer Marketing",
+                          "Video Shoot",
+                          "Advanced Motion Graphics",
+                          "Website Development",
+                        ].map((item, i) => (
+                          <li key={i}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="gp-card gp-card-dark goods-reveal" style={{ transitionDelay: "80ms" }}>
+                      <div className="gp-card-num">
+                        <span>[04]</span>
+                      </div>
+                      <h3 style={{ marginBottom: 18 }}>📌 Important Terms</h3>
+                      <ul className="packages-terms">
+                        <li>100% Advance Payment execution framework.</li>
+                        <li>18% GST Applicable uniformly on the invoices.</li>
+                        <li>
+                          Content Production cycles require explicit Client
+                          Approval prior to scheduling updates.
+                        </li>
+                        <li>
+                          Organic growth is scaling systematically dependent
+                          on platform algorithms & audience consistency
+                          benchmarks.
+                        </li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
+              )}
 
-                <div
-                  className="overflow-hidden w-full py-2"
-                  onTouchStart={handleTouchStart}
-                  onTouchMove={handleTouchMove}
-                  onTouchEnd={() => handleTouchEnd("perf")}
-                >
+              {/* Performance tab */}
+              {activeTab === "performance" && (
+                <div>
+                  {renderCarouselHead(
+                    performanceIndex,
+                    setPerformanceIndex,
+                    performancePlans.length,
+                    "Strategic Channels",
+                  )}
+
                   <div
-                    className="flex flex-row gap-4 md:gap-6 transition-transform duration-500 ease-out w-full items-stretch"
-                    style={{
-                      transform:
-                        typeof window !== "undefined" && window.innerWidth < 768
-                          ? `translateX(-${performanceIndex * 89}vw)`
-                          : `translateX(-${performanceIndex * (100 / 3 + 0.65)}%)`,
-                    }}
+                    className="packages-carousel"
+                    onTouchStart={handleTouchStart}
+                    onTouchMove={handleTouchMove}
+                    onTouchEnd={() => handleTouchEnd("perf")}
                   >
-                    {performancePlans.map((pkg) => {
-                      const isOpen = !!expandedPerformanceCards[pkg.id];
-                      const renderedPoints = isOpen
-                        ? pkg.points
-                        : pkg.points.slice(0, 5);
+                    <div
+                      className="packages-carousel-track"
+                      style={{ transform: trackTransform(performanceIndex) }}
+                    >
+                      {performancePlans.map((pkg) => {
+                        const isOpen = !!expandedPerformanceCards[pkg.id];
+                        const renderedPoints = isOpen
+                          ? pkg.points
+                          : pkg.points.slice(0, 5);
+                        const featured = pkg.id === performancePlans.length;
 
-                      return (
-                        <div
-                          key={pkg.id}
-                          className="glass-card p-5 md:p-6 rounded-2xl flex flex-col h-full w-[85vw] md:w-[calc(33.333%-16px)] shrink-0 transition-all duration-300"
-                        >
-                          <div>
-                            <div className="font-mono text-[9px] md:text-[10px] text-[#9bfe3d] uppercase tracking-wider mb-2 flex justify-between items-center">
-                              <span>Plan {pkg.id}</span>
+                        return (
+                          <div
+                            key={pkg.id}
+                            className={`gp-card packages-plan ${featured ? "gp-card-dark" : ""}`}
+                          >
+                            <div className="gp-card-num">
+                              <span>Plan {String(pkg.id).padStart(2, "0")}</span>
                               {pkg.budget && (
-                                <span className="text-[#00F0FF] font-medium tracking-normal lowercase">
+                                <span className="packages-budget">
                                   ({pkg.budget})
                                 </span>
                               )}
                             </div>
-                            <h3 className="text-base md:text-lg font-bold font-jost text-white mb-3 min-h-[44px] flex items-center leading-snug">
+                            <h3 style={{ minHeight: 54, marginBottom: 18 }}>
                               {pkg.name}
                             </h3>
-                            {/* <div className="mb-4 md:mb-6">
-                              <span className="text-2xl md:text-3xl font-extrabold text-white">
-                                ₹{pkg.price}
-                              </span>
-                              <div className="text-[10px] md:text-[11px] text-[#bfcab0] font-mono mt-0.5">
-                                {pkg.suffix}
-                              </div>
-                            </div> */}
-                          </div>
 
-                          <ul className="space-y-2 mb-6 flex-grow flex flex-col">
-                            {renderedPoints.map((point, index) => (
-                              <li
-                                key={index}
-                                className="flex items-start gap-2 text-xs text-[#e5e2e1] leading-relaxed animate-fadeIn"
-                              >
-                                {!point.startsWith("✅") &&
-                                  !point.includes("Phase") && (
-                                    <span className="material-symbols-outlined text-[#9bfe3d] text-[14px] shrink-0 mt-0.5">
-                                      check_circle
-                                    </span>
-                                  )}
-                                <span
-                                  className={
-                                    point.startsWith("✅") ||
-                                    point.includes("Phase")
-                                      ? "text-[#9bfe3d] font-semibold tracking-wide block mt-1"
-                                      : ""
-                                  }
-                                >
-                                  {point}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
+                            <ul className="gp-list" style={{ marginBottom: 24 }}>
+                              {renderedPoints.map((point, index) => {
+                                const strong =
+                                  point.startsWith("✅") ||
+                                  point.includes("Phase");
+                                return (
+                                  <li
+                                    key={index}
+                                    className={strong ? "packages-strong" : ""}
+                                  >
+                                    {point}
+                                  </li>
+                                );
+                              })}
+                            </ul>
 
-                          <div className="space-y-3 pt-4 border-t border-white/5 mt-auto">
-                            {pkg.points.length > 5 && (
-                              <div className="text-left">
+                            <div style={{ marginTop: "auto", display: "grid", gap: 14 }}>
+                              {pkg.points.length > 5 && (
                                 <button
                                   onClick={() =>
                                     setExpandedPerformanceCards((prev) => ({
@@ -1062,184 +997,99 @@ export default function MarketingPricingPage() {
                                       [pkg.id]: !prev[pkg.id],
                                     }))
                                   }
-                                  className="inline-flex items-center gap-1 text-[10px] font-mono text-[#00F0FF] hover:text-white transition-colors underline underline-offset-4 cursor-pointer"
+                                  className={`packages-toggle ${isOpen ? "open" : ""}`}
+                                  style={{ marginBottom: 0 }}
                                 >
-                                  <span>
-                                    {isOpen ? "Hide Details" : "View Details"}
-                                  </span>
-                                  <span
-                                    className="material-symbols-outlined text-[12px]"
-                                    style={{
-                                      transform: isOpen
-                                        ? "rotate(180deg)"
-                                        : "rotate(0deg)",
-                                    }}
-                                  >
-                                    keyboard_arrow_down
-                                  </span>
+                                  {isOpen ? "Hide Details" : "View Details"}
+                                  <ChevronDown />
                                 </button>
-                              </div>
-                            )}
-                            <a
-                              href={whatsappLink(
-                                `Hi GrowthZee! I'm interested in the ${pkg.name} plan. Please share the next steps.`,
                               )}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="block text-center w-full py-2.5 rounded-xl bg-[#80e01a] text-[#1a3700] font-bold text-xs uppercase tracking-wider hover:shadow-[0_0_20px_rgba(155,254,61,0.35)] transition-all cursor-pointer"
-                            >
-                              Choose Plan
-                            </a>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="mt-8 p-4 md:p-6 rounded-xl bg-white/3 border border-white/5 max-w-[1280px] mx-auto">
-                  <h4 className="text-[10px] md:text-xs font-mono text-[#00F0FF] uppercase tracking-widest text-center mb-4">
-                    Every Growthzee Performance Plan Includes
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-[10px] md:text-xs text-[#bfcab0]">
-                    {[
-                      "Dedicated Account Manager",
-                      "Weekly Performance Report",
-                      "Monthly Strategy Call",
-                      "Dedicated WhatsApp Support",
-                      "Competitor Monitoring",
-                      "Performance Dashboard",
-                      "Growth Recommendations",
-                      "Continuous Optimization",
-                    ].map((val, idx) => (
-                      <div key={idx} className="flex items-center gap-2">
-                        <span className="material-symbols-outlined text-[#9bfe3d] text-[14px]">
-                          check_circle
-                        </span>
-                        <span>{val}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Full Growth Suite Tab Content */}
-            {activeTab === "full-suite" && (
-              <div className="w-full relative">
-                <div className="flex justify-between items-center mb-4 md:mb-6 max-w-[1280px] mx-auto">
-                  <span className="text-[11px] md:text-xs font-mono text-[#bfcab0]">
-                    Showing {growthSuiteIndex + 1} -{" "}
-                    {typeof window !== "undefined" && window.innerWidth < 768
-                      ? growthSuiteIndex + 1
-                      : Math.min(
-                          growthSuiteIndex + 3,
-                          fullGrowthPlans.length,
-                        )}{" "}
-                    of {fullGrowthPlans.length} Ads Creative Plans
-                  </span>
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() =>
-                        growthSuiteIndex > 0 &&
-                        setGrowthSuiteIndex(growthSuiteIndex - 1)
-                      }
-                      disabled={growthSuiteIndex === 0}
-                      className="w-8 h-9 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white disabled:opacity-20 hover:bg-white/10 transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-[18px]">
-                        arrow_back
-                      </span>
-                    </button>
-                    <button
-                      onClick={() =>
-                        growthSuiteIndex <
-                          fullGrowthPlans.length -
-                            (typeof window !== "undefined" &&
-                            window.innerWidth < 768
-                              ? 1
-                              : 3) && setGrowthSuiteIndex(growthSuiteIndex + 1)
-                      }
-                      disabled={
-                        growthSuiteIndex >=
-                        fullGrowthPlans.length -
-                          (typeof window !== "undefined" &&
-                          window.innerWidth < 768
-                            ? 1
-                            : 3)
-                      }
-                      className="w-8 h-9 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white disabled:opacity-20 hover:bg-white/10 transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-[18px]">
-                        arrow_forward
-                      </span>
-                    </button>
-                  </div>
-                </div>
-
-                <div
-                  className="overflow-hidden w-full py-2"
-                  onTouchStart={handleTouchStart}
-                  onTouchMove={handleTouchMove}
-                  onTouchEnd={() => handleTouchEnd("growth")}
-                >
-                  <div
-                    className="flex flex-row gap-4 md:gap-6 transition-transform duration-500 ease-out w-full items-stretch"
-                    style={{
-                      transform:
-                        typeof window !== "undefined" && window.innerWidth < 768
-                          ? `translateX(-${growthSuiteIndex * 89}vw)`
-                          : `translateX(-${growthSuiteIndex * (100 / 3 + 0.65)}%)`,
-                    }}
-                  >
-                    {fullGrowthPlans.map((pkg) => {
-                      const isOpen = !!expandedGrowthCards[pkg.id];
-                      const renderedPoints = isOpen
-                        ? pkg.points
-                        : pkg.points.slice(0, 5);
-
-                      return (
-                        <div
-                          key={pkg.id}
-                          className="glass-card p-5 md:p-6 rounded-2xl flex flex-col h-full w-[85vw] md:w-[calc(33.333%-16px)] shrink-0 transition-all duration-300"
-                        >
-                          <div>
-                            <div className="font-mono text-[9px] md:text-[10px] text-[#00F0FF] uppercase tracking-wider mb-2 flex justify-between items-center">
-                              <span>Creative Plan {pkg.id}</span>
-                              <span className="text-[#9bfe3d] font-medium tracking-normal lowercase">
-                                {pkg.budget}
-                              </span>
+                              <a
+                                href={whatsappLink(
+                                  `Hi GrowthZee! I'm interested in the ${pkg.name} plan. Please share the next steps.`,
+                                )}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="gz-b gz-b-default packages-choose"
+                              >
+                                Choose Plan
+                                <ArrowUpRight size={14} />
+                              </a>
                             </div>
-                            <h3 className="text-base md:text-lg font-bold font-jost text-white mb-3 min-h-[44px] flex items-center leading-snug">
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="gp-card gp-card-lime packages-includes goods-reveal">
+                    <h3 style={{ textAlign: "center", marginBottom: 20 }}>
+                      Every Growthzee Performance Plan Includes
+                    </h3>
+                    <ul className="gp-list">
+                      {[
+                        "Dedicated Account Manager",
+                        "Weekly Performance Report",
+                        "Monthly Strategy Call",
+                        "Dedicated WhatsApp Support",
+                        "Competitor Monitoring",
+                        "Performance Dashboard",
+                        "Growth Recommendations",
+                        "Continuous Optimization",
+                      ].map((val, idx) => (
+                        <li key={idx}>{val}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+
+              {/* Growth Suite tab */}
+              {activeTab === "full-suite" && (
+                <div>
+                  {renderCarouselHead(
+                    growthSuiteIndex,
+                    setGrowthSuiteIndex,
+                    fullGrowthPlans.length,
+                    "Ads Creative Plans",
+                  )}
+
+                  <div
+                    className="packages-carousel"
+                    onTouchStart={handleTouchStart}
+                    onTouchMove={handleTouchMove}
+                    onTouchEnd={() => handleTouchEnd("growth")}
+                  >
+                    <div
+                      className="packages-carousel-track"
+                      style={{ transform: trackTransform(growthSuiteIndex) }}
+                    >
+                      {fullGrowthPlans.map((pkg) => {
+                        const isOpen = !!expandedGrowthCards[pkg.id];
+                        const renderedPoints = isOpen
+                          ? pkg.points
+                          : pkg.points.slice(0, 5);
+
+                        return (
+                          <div key={pkg.id} className="gp-card packages-plan">
+                            <div className="gp-card-num">
+                              <span>
+                                Creative Plan {String(pkg.id).padStart(2, "0")}
+                              </span>
+                              <span className="packages-budget">{pkg.budget}</span>
+                            </div>
+                            <h3 style={{ minHeight: 54, marginBottom: 18 }}>
                               {pkg.name}
                             </h3>
-                            {/* <div className="mb-4 md:mb-6">
-                              <span className="text-2xl md:text-3xl font-extrabold text-white">
-                                ₹{pkg.price}
-                              </span>
-                              <div className="text-[10px] md:text-[11px] text-[#bfcab0] font-mono mt-0.5">
-                                {pkg.suffix}
-                              </div>
-                            </div> */}
-                          </div>
 
-                          <ul className="space-y-2 mb-6 flex-grow flex flex-col">
-                            {renderedPoints.map((point, index) => (
-                              <li
-                                key={index}
-                                className="flex items-start gap-2 text-xs text-[#e5e2e1] leading-relaxed animate-fadeIn"
-                              >
-                                <span className="material-symbols-outlined text-[#00F0FF] text-[14px] shrink-0 mt-0.5">
-                                  check_circle
-                                </span>
-                                <span>{point}</span>
-                              </li>
-                            ))}
-                          </ul>
+                            <ul className="gp-list" style={{ marginBottom: 24 }}>
+                              {renderedPoints.map((point, index) => (
+                                <li key={index}>{point}</li>
+                              ))}
+                            </ul>
 
-                          <div className="space-y-3 pt-4 border-t border-white/5 mt-auto">
-                            {pkg.points.length > 5 && (
-                              <div className="text-left">
+                            <div style={{ marginTop: "auto", display: "grid", gap: 14 }}>
+                              {pkg.points.length > 5 && (
                                 <button
                                   onClick={() =>
                                     setExpandedGrowthCards((prev) => ({
@@ -1247,199 +1097,166 @@ export default function MarketingPricingPage() {
                                       [pkg.id]: !prev[pkg.id],
                                     }))
                                   }
-                                  className="inline-flex items-center gap-1 text-[10px] font-mono text-[#00F0FF] hover:text-white transition-colors underline underline-offset-4 cursor-pointer"
+                                  className={`packages-toggle ${isOpen ? "open" : ""}`}
+                                  style={{ marginBottom: 0 }}
                                 >
-                                  <span>
-                                    {isOpen ? "Hide Details" : "View Details"}
-                                  </span>
-                                  <span
-                                    className="material-symbols-outlined text-[12px]"
-                                    style={{
-                                      transform: isOpen
-                                        ? "rotate(180deg)"
-                                        : "rotate(0deg)",
-                                    }}
-                                  >
-                                    keyboard_arrow_down
-                                  </span>
+                                  {isOpen ? "Hide Details" : "View Details"}
+                                  <ChevronDown />
                                 </button>
-                              </div>
-                            )}
-                            <button className="w-full py-2.5 rounded-xl bg-[#00eefc] text-[#00363a] font-bold text-xs uppercase tracking-wider hover:shadow-[0_0_20px_rgba(0,238,252,0.35)] transition-all cursor-pointer">
-                              Select Plan
-                            </button>
+                              )}
+                              <button className="gz-b gz-b-outline packages-choose">
+                                Select Plan
+                              </button>
+                            </div>
                           </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="mt-8 p-4 md:p-6 rounded-xl bg-white/3 border border-white/5 max-w-[1280px] mx-auto">
-                  <h4 className="text-[10px] md:text-xs font-mono text-[#9bfe3d] uppercase tracking-widest text-center mb-4">
-                    ⭐ Common Deliverables (Every Plan Includes)
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-[10px] md:text-xs text-[#bfcab0]">
-                    {[
-                      "Creative Strategy Session",
-                      "Competitor Creative Research",
-                      "Meta Ads Creative Optimization",
-                      "Copywriting",
-                      "Primary Text Generation",
-                      "Headlines Exploration",
-                      "CTA Variant Testing",
-                      "Creative Performance Report",
-                    ].map((val, idx) => (
-                      <div key={idx} className="flex items-center gap-2">
-                        <span className="material-symbols-outlined text-[#9bfe3d] text-[14px]">
-                          check_circle
-                        </span>
-                        <span>{val}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Individual Services Tab Content */}
-            {activeTab === "service" && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 animate-fadeIn max-w-[1280px] mx-auto items-stretch">
-                {individualServices.map((svc, idx) => (
-                  <div
-                    key={idx}
-                    className="glass-card p-5 md:p-6 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:border-[#00F0FF]/40"
-                  >
-                    <div>
-                      <div className="font-mono text-[9px] md:text-[10px] text-[#00F0FF] uppercase tracking-wider mb-2">
-                        Standalone Service
-                      </div>
-                      <h3 className="text-base md:text-lg font-bold font-jost text-white mb-2 leading-snug">
-                        {svc.name}
-                      </h3>
-                      <p className="text-xs text-[#bfcab0] leading-relaxed mb-4 md:mb-6">
-                        {svc.description}
-                      </p>
+                        );
+                      })}
                     </div>
+                  </div>
 
-                    <div className="mt-auto">
-                      {/* <div className="mb-4 border-t border-white/5 pt-4 flex items-baseline gap-1">
-                        <span className="text-xl md:text-2xl font-extrabold text-white">
-                          {svc.price === "Custom" ? "Custom" : `₹${svc.price}`}
-                        </span>
-                        <span className="text-[10px] md:text-[11px] font-mono text-[#bfcab0]">
-                          {svc.suffix}
-                        </span>
-                      </div> */}
-                      <button className="w-full py-2.5 rounded-xl border border-white/10 text-white font-bold text-xs uppercase tracking-wider hover:bg-white/10 hover:text-[#00F0FF] transition-all cursor-pointer">
+                  <div className="gp-card gp-card-dark packages-includes goods-reveal">
+                    <h3 style={{ textAlign: "center", marginBottom: 20 }}>
+                      ⭐ Common Deliverables (Every Plan Includes)
+                    </h3>
+                    <ul className="gp-list">
+                      {[
+                        "Creative Strategy Session",
+                        "Competitor Creative Research",
+                        "Meta Ads Creative Optimization",
+                        "Copywriting",
+                        "Primary Text Generation",
+                        "Headlines Exploration",
+                        "CTA Variant Testing",
+                        "Creative Performance Report",
+                      ].map((val, idx) => (
+                        <li key={idx}>{val}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+
+              {/* Services tab */}
+              {activeTab === "service" && (
+                <div className="gp-grid gp-grid-3">
+                  {individualServices.map((svc, idx) => (
+                    <div
+                      key={idx}
+                      className="gp-card packages-plan goods-reveal"
+                      style={{ transitionDelay: `${(idx % 3) * 80}ms` }}
+                    >
+                      <div className="gp-card-num">
+                        <span>Standalone Service</span>
+                        <span>[{String(idx + 1).padStart(2, "0")}]</span>
+                      </div>
+                      <h3>{svc.name}</h3>
+                      <p style={{ marginBottom: 24 }}>{svc.description}</p>
+                      <button className="gz-b gz-b-outline packages-choose">
                         Book Service
                       </button>
                     </div>
-                  </div>
-                ))}
-              </div>
-            )}
+                  ))}
+                </div>
+              )}
+            </div>
           </section>
 
-          {/* ROI Calculator Section */}
-          <section className="py-12 md:py-24 px-4 md:px-8 relative overflow-hidden">
-            <div className="max-w-[1280px] mx-auto">
-              <div className="glass-card p-6 md:p-12 rounded-[1.5rem] md:rounded-[2rem] grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
-                <div>
-                  <h2 className="text-2xl md:text-5xl font-bold mb-4 md:mb-6">
-                    Calculate Your Growth ROI
-                  </h2>
-                  <p className="text-[#bfcab0] text-xs md:text-sm mb-6 md:mb-10 leading-relaxed">
-                    Use our proprietary calculator to estimate the revenue
-                    impact of professional marketing at your current scale.
-                  </p>
-                  <div className="space-y-6 md:space-y-8">
-                    <div className="space-y-3 md:space-y-4">
-                      <label className="flex justify-between font-mono text-xs md:text-sm">
-                        Current Monthly Revenue{" "}
-                        <span>
-                          ₹<span>{revenue.toLocaleString("en-IN")}</span>
-                        </span>
-                      </label>
-                      <input
-                        type="range"
-                        min="100000"
-                        max="5000000"
-                        step="50000"
-                        value={revenue}
-                        onChange={(e) => setRevenue(Number(e.target.value))}
-                        className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#00F0FF]"
-                      />
-                    </div>
-                    <div className="space-y-3 md:space-y-4">
-                      <label className="flex justify-between font-mono text-xs md:text-sm">
-                        Planned Marketing Budget{" "}
-                        <span>
-                          ₹<span>{budget.toLocaleString("en-IN")}</span>
-                        </span>
-                      </label>
-                      <input
-                        type="range"
-                        min="15000"
-                        max="1000000"
-                        step="5000"
-                        value={budget}
-                        onChange={(e) => setBudget(Number(e.target.value))}
-                        className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#9bfe3d]"
-                      />
-                    </div>
+          {/* ROI calculator */}
+          <section className="gp-section gp-gridbg">
+            <div className="gp-inner packages-roi">
+              <div className="goods-reveal">
+                <div className="gp-eyebrow">
+                  <Asterisk />
+                  ROI calculator
+                </div>
+                <h2 className="gp-h2">
+                  Calculate Your Growth <em>ROI</em>
+                </h2>
+                <p className="gp-lead gp-muted" style={{ marginBottom: 40 }}>
+                  Use our proprietary calculator to estimate the revenue
+                  impact of professional marketing at your current scale.
+                </p>
+                <div style={{ display: "grid", gap: 32 }}>
+                  <div>
+                    <label>
+                      Current Monthly Revenue{" "}
+                      <span>
+                        ₹<span>{revenue.toLocaleString("en-IN")}</span>
+                      </span>
+                    </label>
+                    <input
+                      type="range"
+                      min="100000"
+                      max="5000000"
+                      step="50000"
+                      value={revenue}
+                      onChange={(e) => setRevenue(Number(e.target.value))}
+                    />
+                  </div>
+                  <div>
+                    <label>
+                      Planned Marketing Budget{" "}
+                      <span>
+                        ₹<span>{budget.toLocaleString("en-IN")}</span>
+                      </span>
+                    </label>
+                    <input
+                      type="range"
+                      min="15000"
+                      max="1000000"
+                      step="5000"
+                      value={budget}
+                      onChange={(e) => setBudget(Number(e.target.value))}
+                    />
                   </div>
                 </div>
+              </div>
 
-                <div className="p-6 md:p-8 bg-black/40 border border-white/5 rounded-2xl text-center flex flex-col justify-center min-h-[250px] md:min-h-[300px]">
-                  <div className="font-mono text-[10px] md:text-[12px] text-[#bfcab0] uppercase mb-3 md:mb-4 tracking-wider">
-                    Estimated 12-Month Growth
-                  </div>
-                  <div className="text-3xl md:text-5xl font-bold text-[#9bfe3d] mb-2">
-                    {estimatedGrowth}
-                  </div>
-                  <div className="text-sm md:text-lg text-[#00F0FF] mb-6 md:mb-8 font-medium">
-                    Expected ROI: 4.2x
-                  </div>
-                  <div className="w-full h-1.5 md:w-full md:h-2 bg-white/5 rounded-full overflow-hidden mb-6 md:mb-8">
-                    <div
-                      className="h-full bg-gradient-to-r from-[#9bfe3d] to-[#00F0FF]"
-                      style={{ width: "75%" }}
-                    ></div>
-                  </div>
-                  <button className="text-[#9bfe3d] text-xs md:text-sm font-bold flex items-center gap-2 mx-auto hover:gap-4 transition-all">
-                    Download Detailed Projection Report
-                    <span className="material-symbols-outlined text-[16px]">
-                      download
-                    </span>
-                  </button>
+              <div className="gp-card gp-card-dark packages-roi-out goods-reveal">
+                <div className="gp-card-num" style={{ justifyContent: "center", marginBottom: 0 }}>
+                  Estimated 12-Month Growth
                 </div>
+                <strong>{estimatedGrowth}</strong>
+                <div style={{ fontSize: 18, fontWeight: 500 }}>
+                  Expected ROI: 4.2x
+                </div>
+                <div className="packages-bar">
+                  <div style={{ width: "75%" }} />
+                </div>
+                <button className="packages-download">
+                  Download Detailed Projection Report
+                  <Download size={16} />
+                </button>
               </div>
             </div>
           </section>
 
-          {/* Final Call to Action Section */}
-          <section className="py-12 md:py-24 px-4 md:px-8 max-w-[1280px] mx-auto">
-            <div className="relative rounded-[1.5rem] md:rounded-[3rem] p-8 md:p-20 overflow-hidden text-center bg-gradient-to-br from-[#1A3700] via-[#131313] to-[#002022] border border-white/10">
-              <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-10 left-5 w-16 h-16 bg-[#9bfe3d]/10 blur-[40px] rounded-full animate-pulse"></div>
-                <div className="absolute bottom-10 right-5 w-20 h-20 bg-[#00F0FF]/10 blur-[40px] rounded-full animate-pulse"></div>
-              </div>
-              <h2 className="text-2xl md:text-6xl font-bold mb-4 md:mb-8 tracking-tight">
-                Ready to Scale Your Business?
-              </h2>
-              <p className="text-[#bfcab0] text-sm md:text-xl max-w-2xl mx-auto mb-8 md:mb-12 leading-relaxed">
-                Stop guessing and start growing. Our team of specialists is
-                ready to build your customized high-performance growth engine.
-              </p>
-              <div className="flex flex-col sm:flex-row justify-center items-center gap-4 relative z-10">
-                <button className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#9bfe3d] text-[#1a3700] font-bold text-base md:text-xl hover:scale-105 transition-all shadow-[0_0_50px_rgba(155,254,61,0.3)]">
-                  Get Your Free Growth Audit
-                </button>
-                <button className="w-full sm:w-auto px-8 py-4 rounded-full border border-white/20 text-white font-bold text-base md:text-xl hover:scale-105 transition-all">
-                  View Success Stories
-                </button>
-              </div>
+          {/* Final CTA */}
+          <section className="access-section">
+            <span>Let&apos;s grow</span>
+            <h2>
+              Ready to Scale
+              <br />
+              <em>Your Business?</em>
+            </h2>
+            <p>
+              Stop guessing and start growing. Our team of specialists is
+              ready to build your customized high-performance growth engine.
+            </p>
+            <div className="packages-cta-actions">
+              <a
+                href={callLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gz-b gz-b-default"
+              >
+                Get Your Free Growth Audit
+                <ArrowUpRight />
+              </a>
+              <a href="/portfolio" className="gz-b gz-b-outline">
+                View Success Stories
+                <ArrowUpRight />
+              </a>
             </div>
           </section>
         </main>

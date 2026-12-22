@@ -2,7 +2,11 @@
 
 import Navbar from "@/common/Navbar";
 import Footer from "@/components/Footer";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowUpRight, Asterisk, MoveUpRight, Sparkles } from "lucide-react";
+import { GoodsCta, PageCover, ProductRail, ReferenceMedia, callLink, type RailItem } from "@/components/goods";
+import "./services.css";
 
 // --- Main Services Data ---
 const servicesData = [
@@ -136,149 +140,125 @@ const servicesData = [
   // },
 ];
 
+const clips = [6, 3, 7, 1, 0];
+
+const railItems: RailItem[] = servicesData.map((s, i) => ({
+  name: s.title,
+  category: s.tags[0],
+  clip: clips[i % clips.length],
+  tag: s.id,
+  href: s.link,
+  blue: i % 2 === 1,
+}));
+
 export default function ServicesPage() {
+  const [active, setActive] = useState(0);
+  const current = servicesData[active];
+
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-[#80e01a] selection:text-black">
+    <div className="goods-page">
       <Navbar />
 
-      {/* --- Background Effects --- */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-[#80e01a]/10 rounded-full blur-[120px] opacity-40 animate-pulse"></div>
-        <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-[#80e01a]/5 rounded-full blur-[100px] opacity-30"></div>
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 mix-blend-overlay"></div>
-      </div>
+      <PageCover
+        kicker="Our Expertise"
+        breadcrumb="Home / Services"
+        title={
+          <>
+            Digital solutions that <em>accelerate</em> growth.
+          </>
+        }
+        description="We don't just run ads; we build ecosystems. From acquisition to retention, our holistic approach ensures sustainable scaling for ambitious brands."
+        clip={1} variant="collage"
+        primary={{ label: "Book a Free Consultation", href: callLink }}
+        secondary={{ label: "SEO Optimization", href: "/seo" }}
+      />
 
-      <main className="relative z-10 pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto">
-        {/* --- Header Section --- */}
-        <div className="text-center max-w-4xl mx-auto mb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-block mb-4 px-4 py-1.5 rounded-full border border-[#80e01a]/30 bg-[#80e01a]/5 text-[#80e01a] text-xs font-bold tracking-[0.2em] uppercase"
-          >
-            • Our Expertise
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-5xl md:text-7xl font-black tracking-tighter text-white mb-6 leading-[0.95]"
-          >
-            Digital solutions that <br className="hidden md:block" />
-            <span className="text-[#80e01a] italic font-serif font-light relative">
-              accelerate
-              <svg
-                className="absolute w-full h-3 bottom-0 left-0 text-[#80e01a]/30 -z-10"
-                viewBox="0 0 100 10"
-                preserveAspectRatio="none"
+      <section className="goods-section">
+        <h2 className="section-title goods-reveal">
+          <Sparkles />
+          All services
+        </h2>
+        <ProductRail items={railItems} label="services" />
+      </section>
+
+      <section className="library-section">
+        <div className="library-label">
+          What we do <Asterisk />
+        </div>
+        <div className="library-layout">
+          <div className="category-list">
+            {servicesData.map((s, i) => (
+              <button
+                key={s.id}
+                onClick={() => setActive(i)}
+                aria-pressed={active === i}
+                className={active === i ? "category-active" : ""}
               >
-                <path
-                  d="M0 5 Q 50 10 100 5"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  fill="none"
-                />
-              </svg>
-            </span>{" "}
-            growth.
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed"
-          >
-            We don't just run ads; we build ecosystems. From acquisition to
-            retention, our holistic approach ensures sustainable scaling for
-            ambitious brands.
-          </motion.p>
+                <span>{s.title}</span>
+                <MoveUpRight />
+              </button>
+            ))}
+          </div>
+          <div className="category-preview">
+            <ReferenceMedia key={active} index={clips[active % clips.length]} alt={`${current.title} preview`} />
+            <div className="services-preview-head">
+              <span className="services-preview-icon">{current.icon}</span>
+              <span className="services-preview-num">[{current.id}]</span>
+            </div>
+            <p>{current.description}</p>
+            <div className="services-tags">
+              {current.tags.map((tag) => (
+                <span key={tag} className="gp-pill">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <Link href={current.link}>
+              Take a closer look
+              <ArrowUpRight />
+            </Link>
+          </div>
         </div>
+      </section>
 
-        {/* --- Services Grid --- */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {servicesData.map((service, index) => (
-            <ServiceCard key={service.id} service={service} index={index} />
-          ))}
+      <section className="gp-section gp-gridbg">
+        <div className="gp-inner">
+          <div className="gp-grid gp-grid-3">
+            {servicesData.map((service, i) => (
+              <Link
+                key={service.id}
+                href={service.link}
+                className="gp-card goods-reveal services-card"
+                style={{ transitionDelay: `${i * 80}ms` }}
+              >
+                <div className="gp-card-num">
+                  <span>[{service.id}]</span>
+                  <ArrowUpRight size={16} />
+                </div>
+                <span className="services-card-icon">{service.icon}</span>
+                <h3 className="gp-h3">{service.title}</h3>
+                <p className="gp-muted">{service.description}</p>
+                <div className="services-tags">
+                  {service.tags.map((tag) => (
+                    <span key={tag} className="gp-pill">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* --- CTA Section --- */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mt-32 relative rounded-[3rem] overflow-hidden border border-white/10 bg-white/5 backdrop-blur-sm p-12 md:p-24 text-center group"
-        >
-          <div className="absolute inset-0 bg-gradient-to-b from-[#80e01a]/5 to-transparent pointer-events-none group-hover:opacity-100 opacity-50 transition-opacity duration-700"></div>
-
-          <h2 className="text-4xl md:text-6xl font-black mb-8 tracking-tight relative z-10">
-            Ready to scale <span className="text-[#80e01a]">your brand?</span>
-          </h2>
-          <p className="text-xl text-gray-300 mb-10 max-w-2xl mx-auto relative z-10">
-            Stop guessing and start growing. Schedule a free strategy call with
-            our team today.
-          </p>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="relative z-10 px-10 py-5 bg-[#80e01a] text-black text-lg font-bold uppercase rounded-full shadow-[0_0_40px_rgba(128,224,26,0.4)] hover:shadow-[0_0_60px_rgba(128,224,26,0.6)] transition-all duration-300"
-          >
-            Book a Free Consultation
-          </motion.button>
-        </motion.div>
-      </main>
+      <GoodsCta
+        eyebrow="Stop guessing"
+        title="Ready to scale"
+        accent="your brand?"
+        text="Stop guessing and start growing. Schedule a free strategy call with our team today."
+        action={{ label: "Book a Free Consultation", href: callLink }}
+      />
       <Footer />
     </div>
   );
 }
-
-// --- Individual Service Card Component ---
-const ServiceCard = ({ service, index }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      whileHover={{ y: -10 }}
-      onClick={() => (window.location.href = service.link)}
-      className="group relative bg-[#0a0a0a] border border-white/10 rounded-[2rem] p-8 h-full flex flex-col overflow-hidden hover:border-[#80e01a]/50 transition-colors duration-500 cursor-pointer"
-    >
-      {/* Hover Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#80e01a]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-      {/* Top Row: Icon & Number */}
-      <div className="flex justify-between items-start mb-8 relative z-10">
-        <div className="w-16 h-16 rounded-full bg-[#80e01a] flex items-center justify-center group-hover:scale-110 transition-transform duration-500 shadow-[0_0_30px_rgba(128,224,26,0.3)]">
-          {service.icon}
-        </div>
-        <span className="text-5xl font-serif italic text-white/5 font-black group-hover:text-[#80e01a]/10 transition-colors duration-500 absolute right-0 top-0">
-          {service.id}
-        </span>
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 flex-1 flex flex-col">
-        <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-[#80e01a] transition-colors duration-300">
-          {service.title}
-        </h3>
-        <p className="text-gray-400 leading-relaxed mb-8 flex-1 text-sm">
-          {service.description}
-        </p>
-
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 mt-auto pt-6 border-t border-white/10 group-hover:border-[#80e01a]/20 transition-colors duration-500">
-          {service.tags.map((tag) => (
-            <span
-              key={tag}
-              className="px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/5 text-gray-300 border border-white/5 group-hover:border-[#80e01a]/30 group-hover:text-[#80e01a] transition-all duration-300"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-    </motion.div>
-  );
-};

@@ -2,9 +2,11 @@
 
 import Navbar from "@/common/Navbar";
 import Footer from "@/components/Footer";
-import { motion } from "framer-motion";
+import "./teams.css";
+import { PageCover } from "@/components/goods";
 import {
   ArrowRight,
+  Asterisk,
   BookOpen,
   Coffee,
   Globe,
@@ -122,363 +124,236 @@ const cultureImages = [
   "https://res.cloudinary.com/dbtmhiwij/image/upload/v1766742171/Artboard_7_j4xfyt.jpg?q=80&w=1974&auto=format&fit=crop",
 ];
 
+const values = [
+  {
+    icon: <Zap />,
+    title: "Speed Matters",
+    text: "We move fast and break things, but we fix them even faster. In digital, slow is dead.",
+  },
+  {
+    icon: <Heart />,
+    title: "Client Obsession",
+    text: "We treat your business like it's our own. Your P&L is our scorecard.",
+  },
+  {
+    icon: <Users />,
+    title: "Radical Truth",
+    text: "No fluff. No jargon. Just honest data and transparent strategies that work.",
+  },
+];
+
+const perks = [
+  {
+    icon: <Globe />,
+    title: "Remote First",
+    desc: "Work from anywhere. Bali, Berlin, or your bedroom.",
+  },
+  {
+    icon: <Laptop />,
+    title: "Top Gear",
+    desc: "Latest MacBooks and 4K monitors for everyone.",
+  },
+  {
+    icon: <Coffee />,
+    title: "Unlimited PTO",
+    desc: "We trust you to manage your time and energy.",
+  },
+  {
+    icon: <BookOpen />,
+    title: "Learning Budget",
+    desc: "$2000/yr stipend for courses and conferences.",
+  },
+];
+
+const stats = [
+  { value: "15+", label: "Countries" },
+  { value: "100%", label: "Remote" },
+  { value: "4.9", label: "Glassdoor" },
+  { value: "24/7", label: "Collaboration" },
+];
+
 export default function Teams() {
   return (
-    <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-[#80e01a] selection:text-black overflow-x-hidden">
+    <div className="goods-page">
       <Navbar />
 
-      {/* --- Hero Section --- */}
-      <header className="relative pt-24 pb-20 lg:pt-32 lg:pb-32 px-6 lg:px-16 overflow-hidden">
-        {/* Dynamic Background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1a1a1a_1px,transparent_1px),linear-gradient(to_bottom,#1a1a1a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#80e01a] rounded-full blur-[180px] opacity-10 pointer-events-none"></div>
+      <PageCover
+        kicker="Our Team"
+        breadcrumb="GrowthZee / Team"
+        clip={6} variant="mosaic"
+        title={
+          <>
+            Meet the <em>experts.</em>
+          </>
+        }
+        description="A collective of creative minds and technical wizards dedicated to your success. We bring passion, expertise, and innovation to every project."
+      />
 
-        <div className="max-w-[1400px] mx-auto relative z-10 flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-md"
-          >
-            <span className="text-xs font-bold tracking-widest uppercase text-gray-300">
-              Our Team
-            </span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-5xl lg:text-8xl font-black tracking-tighter leading-[0.9] mb-8"
-          >
-            MEET THE <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-[#80e01a] to-white/40">
-              EXPERTS.
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg md:text-xl text-gray-400 max-w-2xl leading-relaxed mb-12"
-          >
-            A collective of creative minds and technical wizards dedicated to
-            your success. We bring passion, expertise, and innovation to every
-            project.
-          </motion.p>
-        </div>
-      </header>
-
-      {/* --- Team Grid Section --- */}
-      <section className="py-20 px-6 lg:px-16 max-w-[1400px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {teamMembers.map((member) => (
-            <motion.div
-              key={member.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: member.id * 0.1 }}
-              viewport={{ once: true }}
-              className="group relative overflow-hidden rounded-[2rem]"
-            >
-              {/* Image Container */}
-              <div className="aspect-[3/4] relative overflow-hidden bg-[#111]">
-                <motion.img
-                  src={member.image1}
-                  alt={member.name}
-                  className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
-                />
-                <motion.img
-                  src={member.image2}
-                  alt={member.name}
-                  className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                />
-
-                {/* Overlay and Content */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                <div className="absolute bottom-0 left-0 w-full p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-20">
+      {/* Team grid */}
+      <section className="gp-section">
+        <div className="gp-inner">
+          <div className="gp-head">
+            <div>
+              <div className="gp-eyebrow goods-reveal"><Asterisk /> The people</div>
+              <h2 className="gp-h2 goods-reveal">
+                Good people, <em>great work.</em>
+              </h2>
+            </div>
+          </div>
+          <div className="gp-grid gp-grid-3">
+            {teamMembers.map((member, i) => (
+              <div key={member.id} className="teams-card goods-reveal" style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
+                <div className="teams-photo">
+                  <img src={member.image1} alt={member.name} />
+                  <img src={member.image2} alt={member.name} />
                   <a
                     href={member.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#80e01a] text-black font-bold text-sm uppercase tracking-widest rounded-full hover:bg-white transition-colors duration-300"
+                    className="gz-b gz-b-default"
                   >
                     Visit Profile <Linkedin size={16} />
                   </a>
                 </div>
-              </div>
-
-              {/* Name and Role (Always Visible) */}
-              <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent z-10 transition-all duration-500 group-hover:bottom-16">
-                <h3 className="text-2xl font-bold text-white mb-1">
-                  {member.name}
-                </h3>
-                <p className="text-[#80e01a] font-medium tracking-wide">
-                  {member.role}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* --- Founder's Vision Section --- */}
-      <section className="py-24 bg-[#111] border-y border-white/5 relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-1/2 h-full bg-[#80e01a]/5 skew-x-12 pointer-events-none"></div>
-
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-16 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Image Area */}
-            <div className="relative">
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                viewport={{ once: true }}
-                className="relative aspect-square rounded-[2rem] overflow-hidden border border-white/10"
-              >
-                <img
-                  src="https://res.cloudinary.com/dbtmhiwij/image/upload/v1766740674/1746397814880_feewp0.jpg"
-                  alt="Ashutosh Bhaskar - Founder & CEO"
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                />
-                <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black to-transparent p-8">
-                  <span className="text-[#80e01a] font-bold uppercase tracking-widest text-sm">
-                    The Founder
-                  </span>
+                <div className="gp-media-caption">
+                  <div>
+                    <h3>{member.name}</h3>
+                    <p>{member.role}</p>
+                  </div>
                 </div>
-              </motion.div>
-              {/* Decorative dots */}
-              <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
-            </div>
-
-            {/* Text Content */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <Quote className="text-[#80e01a] w-12 h-12 mb-8 opacity-50" />
-              <h2 className="text-4xl lg:text-6xl font-black mb-8 leading-tight">
-                OBSESSED WITH <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#80e01a] to-white">
-                  IMPACT.
-                </span>
-              </h2>
-              <p className="text-gray-400 text-lg leading-relaxed mb-8">
-                &quot;As CEO of Lecomake, I build scalable technology and
-                digital systems. Through Growthzee, I work closely with new and
-                emerging D2C brand owners to turn products into profitable
-                brands. One focuses on building the foundation. The other
-                focuses on accelerating growth. Together, they exist for one
-                purpose — measurable, sustainable impact.&quot;
-              </p>
-              <div>
-                <h4 className="text-white text-xl font-bold">
-                  Ashutosh Bhaskar
-                </h4>
-                <p className="text-gray-500 uppercase tracking-widest text-sm mt-1">
-                  CEO — Lecomake Pvt. Ltd.
-                  <br />
-                  Founder — Growthzee
-                </p>
               </div>
-            </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* --- Values Section --- */}
-      <section className="py-32 px-6 lg:px-16 max-w-[1400px] mx-auto">
-        <div className="text-center mb-20">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">
-            Our <span className="text-[#80e01a]">DNA.</span>
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            What drives us to push boundaries every single day.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              icon: <Zap className="w-8 h-8" />,
-              title: "Speed Matters",
-              text: "We move fast and break things, but we fix them even faster. In digital, slow is dead.",
-            },
-            {
-              icon: <Heart className="w-8 h-8" />,
-              title: "Client Obsession",
-              text: "We treat your business like it's our own. Your P&L is our scorecard.",
-            },
-            {
-              icon: <Users className="w-8 h-8" />,
-              title: "Radical Truth",
-              text: "No fluff. No jargon. Just honest data and transparent strategies that work.",
-            },
-          ].map((item, i) => (
-            <div
-              key={i}
-              className="bg-[#0a0a0a] p-8 rounded-3xl border border-white/10 hover:border-[#80e01a] transition-colors duration-300 group"
-            >
-              <div className="w-16 h-16 bg-[#111] rounded-2xl flex items-center justify-center mb-6 text-white group-hover:bg-[#80e01a] group-hover:text-black transition-colors duration-300">
-                {item.icon}
-              </div>
-              <h3 className="text-xl font-bold text-white mb-4">
-                {item.title}
-              </h3>
-              <p className="text-gray-400 leading-relaxed">{item.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* --- Culture Gallery (NEW) --- */}
-      <section className="py-20 bg-[#111] border-y border-white/5 overflow-hidden">
-        <div className="text-center mb-16 px-6">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">
-            More Than <span className="text-[#80e01a]">Just Work.</span>
-          </h2>
-          <p className="text-gray-400">
-            Behind the screens, we are travelers, gamers, and creators.
-          </p>
-        </div>
-
-        <div className="flex gap-6 animate-marquee whitespace-nowrap">
-          {[...cultureImages, ...cultureImages].map((img, i) => (
-            <div
-              key={i}
-              className="w-[300px] h-[400px] md:w-[400px] md:h-[500px] rounded-2xl overflow-hidden flex-shrink-0 border border-white/10"
-            >
-              <img
-                src={img}
-                alt="Culture"
-                className="w-full h-full object-cover hover:scale-110 transition-transform duration-700 grayscale hover:grayscale-0"
-              />
-            </div>
-          ))}
-        </div>
-        <style jsx>{`
-          .animate-marquee {
-            animation: marquee 40s linear infinite;
-          }
-          @keyframes marquee {
-            0% {
-              transform: translateX(0);
-            }
-            100% {
-              transform: translateX(-50%);
-            }
-          }
-        `}</style>
-      </section>
-
-      {/* --- Perks & Benefits (NEW) --- */}
-      <section className="py-32 px-6 lg:px-16 max-w-[1400px] mx-auto">
-        <div className="mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">
-            Why <span className="text-[#80e01a]">We Stay.</span>
-          </h2>
-          <p className="text-gray-400 max-w-2xl">
-            We take care of our people so they can take care of the work.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            {
-              icon: <Globe />,
-              title: "Remote First",
-              desc: "Work from anywhere. Bali, Berlin, or your bedroom.",
-            },
-            {
-              icon: <Laptop />,
-              title: "Top Gear",
-              desc: "Latest MacBooks and 4K monitors for everyone.",
-            },
-            {
-              icon: <Coffee />,
-              title: "Unlimited PTO",
-              desc: "We trust you to manage your time and energy.",
-            },
-            {
-              icon: <BookOpen />,
-              title: "Learning Budget",
-              desc: "$2000/yr stipend for courses and conferences.",
-            },
-          ].map((perk, i) => (
-            <div
-              key={i}
-              className="p-8 rounded-2xl bg-[#0a0a0a] border border-white/10 hover:bg-[#111] transition-colors"
-            >
-              <div className="text-[#80e01a] mb-4">{perk.icon}</div>
-              <h3 className="text-xl font-bold text-white mb-2">
-                {perk.title}
-              </h3>
-              <p className="text-sm text-gray-400">{perk.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* --- Global Stats (NEW) --- */}
-      <section className="py-20 border-t border-white/5 bg-black">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-16 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
-          <div>
-            <h3 className="text-4xl md:text-5xl font-black text-white mb-2">
-              15+
-            </h3>
-            <p className="text-[#80e01a] text-sm font-bold uppercase tracking-widest">
-              Countries
-            </p>
+      {/* Founder's vision */}
+      <section className="gp-section gp-dark gp-rounded">
+        <div className="gp-inner gp-split">
+          <div className="teams-founder goods-reveal">
+            <img
+              src="https://res.cloudinary.com/dbtmhiwij/image/upload/v1766740674/1746397814880_feewp0.jpg"
+              alt="Ashutosh Bhaskar - Founder & CEO"
+            />
+            <span className="product-tag">The Founder</span>
           </div>
-          <div>
-            <h3 className="text-4xl md:text-5xl font-black text-white mb-2">
-              100%
-            </h3>
-            <p className="text-[#80e01a] text-sm font-bold uppercase tracking-widest">
-              Remote
-            </p>
-          </div>
-          <div>
-            <h3 className="text-4xl md:text-5xl font-black text-white mb-2">
-              4.9
-            </h3>
-            <p className="text-[#80e01a] text-sm font-bold uppercase tracking-widest">
-              Glassdoor
-            </p>
-          </div>
-          <div>
-            <h3 className="text-4xl md:text-5xl font-black text-white mb-2">
-              24/7
-            </h3>
-            <p className="text-[#80e01a] text-sm font-bold uppercase tracking-widest">
-              Collaboration
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* --- Join Us CTA --- */}
-      <section className="py-24 px-6">
-        <div className="max-w-5xl mx-auto bg-[#80e01a] rounded-[3rem] p-12 md:p-24 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-multiply"></div>
-          <div className="relative z-10">
-            <h2 className="text-4xl md:text-7xl font-black text-black mb-8 tracking-tight leading-[0.9]">
-              BUILD THE FUTURE <br /> WITH US.
+          <div className="goods-reveal">
+            <div className="gp-eyebrow"><Quote /> Founder&apos;s vision</div>
+            <h2 className="gp-h2">
+              Obsessed with <em>impact.</em>
             </h2>
-            <p className="text-black/70 text-lg md:text-xl font-medium mb-10 max-w-2xl mx-auto">
-              We are always looking for extraordinary talent. If you&apos;re
-              ready to do the best work of your life, let&apos;s talk.
+            <p className="teams-quote">
+              &quot;As CEO of Lecomake, I build scalable technology and digital systems. Through Growthzee, I work
+              closely with new and emerging D2C brand owners to turn products into profitable brands. One focuses on
+              building the foundation. The other focuses on accelerating growth. Together, they exist for one purpose —
+              measurable, sustainable impact.&quot;
             </p>
-            <button className="px-10 py-5 bg-black text-white text-lg font-bold uppercase tracking-widest rounded-full hover:scale-105 transition-transform duration-300 shadow-2xl flex items-center gap-2 mx-auto">
-              View Open Roles <ArrowRight size={20} />
-            </button>
+            <h4 className="gp-h3">Ashutosh Bhaskar</h4>
+            <p className="gp-muted" style={{ fontSize: 13, textTransform: "uppercase", marginTop: 6 }}>
+              CEO — Lecomake Pvt. Ltd.
+              <br />
+              Founder — Growthzee
+            </p>
           </div>
         </div>
+      </section>
+
+      {/* Values */}
+      <section className="gp-section gp-gridbg">
+        <div className="gp-inner">
+          <div className="gp-head-center">
+            <div className="gp-eyebrow goods-reveal"><Asterisk /> Values</div>
+            <h2 className="gp-h2 goods-reveal">
+              Our <span className="gp-tilt">DNA.</span>
+            </h2>
+            <p className="gp-lead goods-reveal">What drives us to push boundaries every single day.</p>
+          </div>
+          <div className="gp-grid gp-grid-3">
+            {values.map((item, i) => (
+              <div key={item.title} className="gp-card goods-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
+                <div className="gp-card-num">
+                  <span>[0{i + 1}]</span>
+                </div>
+                <div className="gp-card-icon">{item.icon}</div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Culture gallery */}
+      <section className="gp-section">
+        <div className="gp-head-center">
+          <div className="gp-eyebrow goods-reveal"><Asterisk /> Culture</div>
+          <h2 className="gp-h2 goods-reveal">
+            More Than <em>Just Work.</em>
+          </h2>
+          <p className="gp-lead goods-reveal">Behind the screens, we are travelers, gamers, and creators.</p>
+        </div>
+        <div className="gp-marquee">
+          <div className="gp-marquee-track">
+            {[...cultureImages, ...cultureImages].map((img, i) => (
+              <div key={i} className="teams-culture">
+                <img src={img} alt="Culture" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Perks */}
+      <section className="gp-section gp-dark gp-rounded">
+        <div className="gp-inner">
+          <div className="gp-head">
+            <div>
+              <div className="gp-eyebrow goods-reveal"><Asterisk /> Perks</div>
+              <h2 className="gp-h2 goods-reveal">
+                Why <em>We Stay.</em>
+              </h2>
+              <p className="gp-lead goods-reveal">We take care of our people so they can take care of the work.</p>
+            </div>
+          </div>
+          <div className="gp-grid gp-grid-4">
+            {perks.map((perk, i) => (
+              <div key={perk.title} className="gp-card goods-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
+                <div className="gp-card-icon">{perk.icon}</div>
+                <h3>{perk.title}</h3>
+                <p>{perk.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="gp-section gp-section-tight">
+        <div className="gp-inner gp-stats">
+          {stats.map((s, i) => (
+            <div key={s.label} className="gp-stat goods-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
+              <strong>{s.value}</strong>
+              <span>{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Join us */}
+      <section className="gp-cta">
+        <span>Careers</span>
+        <h2 className="goods-reveal">
+          Build the future
+          <br />
+          <em>with us.</em>
+        </h2>
+        <p>
+          We are always looking for extraordinary talent. If you&apos;re ready to do the best work of your life,
+          let&apos;s talk.
+        </p>
+        <button className="gz-b gz-b-default">
+          View Open Roles <ArrowRight size={18} />
+        </button>
       </section>
 
       <Footer />

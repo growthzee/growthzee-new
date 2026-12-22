@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ClientNavbar } from "@/components/client-navbar";
 import { ClientFooter } from "@/components/client-footer";
 import { BlogPostClientContent } from "@/components/blog-post-client-content";
+import "../blogs.css";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -51,22 +52,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   return (
-    <section id="blog-post" className="w-full">
+    <div id="blog-post" className="goods-page">
       <ClientNavbar />
-      <div className="relative w-full pt-20 min-h-screen">
-        <div
-          className="absolute inset-0 z-0 bg-[url('/images/satisfaction.png')] bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundPosition: "center center",
-          }}
-        ></div>
-        {/* Overlay for readability */}
-        <div className="absolute inset-0 z-10 bg-black/50"></div>
-        <div className="container mx-auto flex flex-col justify-between relative py-20 px-5 z-20 min-h-screen">
-          <BlogPostClientContent post={post} />
-        </div>
-      </div>
+      <BlogPostClientContent post={post} />
       <ClientFooter />
-    </section>
+    </div>
   );
 }

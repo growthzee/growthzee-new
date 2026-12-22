@@ -2,13 +2,13 @@
 
 import Navbar from "@/common/Navbar";
 import Footer from "@/components/Footer";
-import { AnimatePresence, motion } from "framer-motion";
+import { GoodsCta, PageCover, callLink } from "@/components/goods";
 import {
+  Asterisk,
   BarChart3,
-  Check,
-  ChevronDown,
   Filter,
   MessageSquare,
+  Plus,
   Quote,
   Search,
   Target,
@@ -18,97 +18,6 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-const FAQItem = ({ question, answer, isOpen, onClick }) => {
-  return (
-    <div className="border-b border-white/10 last:border-0">
-      <button
-        onClick={onClick}
-        className="w-full py-6 flex items-center justify-between text-left hover:text-[#80e01a] transition-colors group"
-      >
-        <span className="text-lg font-medium text-white group-hover:text-[#80e01a] transition-colors">
-          {question}
-        </span>
-        <ChevronDown
-          className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${
-            isOpen ? "rotate-180 text-[#80e01a]" : ""
-          }`}
-        />
-      </button>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden"
-          >
-            <p className="pb-6 text-gray-400 leading-relaxed">{answer}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-};
-
-const ProcessStep = ({ number, title, description, icon }) => (
-  <div className="relative pl-12 pb-12 last:pb-0 border-l border-white/10 last:border-0">
-    <div className="absolute left-[-20px] top-0 w-10 h-10 rounded-full bg-[#111] border border-[#80e01a] flex items-center justify-center text-[#80e01a] shadow-[0_0_15px_rgba(128,224,26,0.2)] z-10">
-      {icon}
-    </div>
-    <h3 className="text-xl font-bold text-white mb-2">{title}</h3>
-    <p className="text-gray-400 text-sm leading-relaxed">{description}</p>
-  </div>
-);
-
-const TestimonialCard = ({ testimonial }) => (
-  <div className="bg-[#111] border border-white/10 rounded-2xl p-8 flex flex-col gap-6 hover:border-[#80e01a]/30 transition-colors duration-300">
-    <div className="text-[#80e01a]">
-      <Quote className="w-8 h-8 fill-current opacity-50" />
-    </div>
-    <p className="text-gray-300 italic leading-relaxed">
-      "{testimonial.quote}"
-    </p>
-    <div className="mt-auto flex items-center gap-4">
-      <div className="w-12 h-12 rounded-full bg-gray-800 overflow-hidden border border-white/10">
-        <img
-          src={testimonial.avatar}
-          alt={testimonial.author}
-          className="w-full h-full object-cover"
-        />
-      </div>
-      <div>
-        <h4 className="font-bold text-white">{testimonial.author}</h4>
-        <p className="text-xs text-gray-500 uppercase tracking-wider">
-          {testimonial.role}
-        </p>
-      </div>
-    </div>
-  </div>
-);
-
-const RecentWorkCard = ({ work }) => (
-  <div className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer">
-    <img
-      src={work.image}
-      alt={work.title}
-      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-    />
-    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-90"></div>
-    <div className="absolute bottom-0 left-0 w-full p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-      <p className="text-[#80e01a] text-xs font-bold tracking-widest uppercase mb-2">
-        {work.category}
-      </p>
-      <h3 className="text-2xl font-bold text-white mb-2">{work.title}</h3>
-      <div className="h-0 overflow-hidden group-hover:h-auto transition-all duration-300">
-        <p className="text-gray-300 text-sm pt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-          {work.result}
-        </p>
-      </div>
-    </div>
-  </div>
-);
-
 // --- Data ---
 
 const offerings = [
@@ -116,31 +25,31 @@ const offerings = [
     title: "Funnel Planning",
     description:
       "Landing page + funnel planning for each offer to ensure maximum conversion rates from click to lead.",
-    icon: <Target className="w-6 h-6 text-black" />,
+    icon: <Target size={20} />,
   },
   {
     title: "Meta Ads (Lead Gen)",
     description:
       "High-converting Lead & Conversion campaigns optimized for instant forms and direct WhatsApp inquiries.",
-    icon: <MessageSquare className="w-6 h-6 text-black" />,
+    icon: <MessageSquare size={20} />,
   },
   {
     title: "Google Search Ads",
     description:
       "Capture high-intent traffic searching for your exact services. We target keywords that drive qualified appointments.",
-    icon: <Search className="w-6 h-6 text-black" />,
+    icon: <Search size={20} />,
   },
   {
     title: "Lead Quality Filtering",
     description:
       "Automated filters and qualification steps to ensure your sales team only speaks to serious prospects.",
-    icon: <Filter className="w-6 h-6 text-black" />,
+    icon: <Filter size={20} />,
   },
   {
     title: "Weekly Optimization",
     description:
       "Constant monitoring of CPL (Cost Per Lead), lead quality, and appointment booking rates to improve ROI.",
-    icon: <TrendingUp className="w-6 h-6 text-black" />,
+    icon: <TrendingUp size={20} />,
   },
 ];
 
@@ -180,25 +89,25 @@ const processSteps = [
     title: "Offer & Funnel Audit",
     description:
       "We analyze your current offer and landing pages to identify friction points and conversion gaps.",
-    icon: <Search className="w-5 h-5" />,
+    icon: <Search size={18} />,
   },
   {
     title: "Campaign Setup & Tracking",
     description:
       "Building the campaigns on Meta/Google and setting up robust pixel/server-side tracking for accurate attribution.",
-    icon: <Target className="w-5 h-5" />,
+    icon: <Target size={18} />,
   },
   {
     title: "Launch & Lead Flow",
     description:
       "Campaigns go live. Leads start flowing into your CRM/Sheets instantly for your sales team to action.",
-    icon: <Zap className="w-5 h-5" />,
+    icon: <Zap size={18} />,
   },
   {
     title: "Quality Loop Optimization",
     description:
       "We review feedback from your sales team on lead quality and adjust targeting/creative to improve the close rate.",
-    icon: <BarChart3 className="w-5 h-5" />,
+    icon: <BarChart3 size={18} />,
   },
 ];
 
@@ -256,214 +165,177 @@ const recentWork = [
 // --- Main Component ---
 
 export default function LeadGeneration() {
-  const [openFaqIndex, setOpenFaqIndex] = useState(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-[#80e01a] selection:text-black">
+    <div className="goods-page">
       <Navbar />
 
-      {/* --- Background Effects --- */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-[#80e01a]/10 rounded-full blur-[120px] opacity-30 animate-pulse"></div>
-        <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-[#80e01a]/5 rounded-full blur-[100px] opacity-30"></div>
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
-      </div>
+      <main>
+        <PageCover
+          kicker="Lead Generation"
+          breadcrumb="Services / Lead Generation"
+          title={
+            <>
+              High-Intent Leads for <em>High-Ticket Sales.</em>
+            </>
+          }
+          description="High-intent, qualified leads for real estate and other high-ticket services using Meta and Google ads. We fill your pipeline with prospects ready to buy."
+          clip={0} variant="browser"
+          primary={{ label: "Fill My Pipeline", href: callLink }}
+          secondary={{ label: "View Case Studies", href: "/portfolio" }}
+        />
 
-      <main className="relative z-10 pt-32 px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto">
-        {/* --- Hero Section --- */}
-        <div className="text-center max-w-5xl mx-auto mb-32">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border border-[#80e01a]/30 bg-[#80e01a]/10 text-[#80e01a] text-xs font-bold tracking-widest uppercase"
-          >
-            <div className="w-2 h-2 rounded-full bg-[#80e01a] animate-pulse"></div>
-            Lead Generation
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-white mb-8 leading-[0.9]"
-          >
-            High-Intent Leads for <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#80e01a] to-white">
-              High-Ticket Sales.
-            </span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed mb-10"
-          >
-            High-intent, qualified leads for real estate and other high-ticket
-            services using Meta and Google ads. We fill your pipeline with
-            prospects ready to buy.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap justify-center gap-4"
-          >
-            <button className="px-8 py-4 bg-[#80e01a] text-black font-bold rounded-full hover:bg-[#80e01a]/90 transition-all shadow-[0_0_20px_rgba(128,224,26,0.3)]">
-              Fill My Pipeline
-            </button>
-            <button className="px-8 py-4 border border-white/20 text-white font-bold rounded-full hover:bg-white/10 transition-all">
-              View Case Studies
-            </button>
-          </motion.div>
-        </div>
-
-        {/* --- Content Split: Offerings & Benefits --- */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 mb-32">
-          {/* Left: What We Do (Cards) */}
-          <div className="lg:col-span-7 flex flex-col gap-6">
-            <motion.h2
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="text-3xl font-bold mb-8 flex items-center gap-3"
-            >
-              <span className="w-8 h-1 bg-[#80e01a] rounded-full"></span>
-              Our Capabilities
-            </motion.h2>
-
-            {offerings.map((item, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="group relative bg-[#111] border border-white/10 rounded-2xl p-6 hover:border-[#80e01a]/50 transition-colors duration-300"
-              >
-                <div className="flex gap-6 items-start">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[#80e01a] flex items-center justify-center shadow-[0_0_20px_rgba(128,224,26,0.2)] text-black">
-                    {item.icon}
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#80e01a] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Right: Why Choose Us (Sticky) */}
-          <div className="lg:col-span-5">
-            <div className="sticky top-32 space-y-8">
-              {/* Why Us Card */}
-              <div className="bg-[#111] border border-white/10 rounded-[2rem] p-8 md:p-10 relative overflow-hidden">
-                {/* Decorative Gradient */}
-                <div className="absolute top-0 right-0 w-64 h-64 bg-[#80e01a]/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
-
-                <h3 className="text-2xl font-bold mb-8 flex items-center gap-2">
-                  <Users className="w-6 h-6 text-[#80e01a]" />
-                  Quality Over Quantity
-                </h3>
-                <ul className="space-y-6">
-                  {benefits.map((benefit, idx) => (
-                    <li key={idx} className="flex gap-4 items-start">
-                      <div className="flex-shrink-0 w-6 h-6 rounded-full border border-[#80e01a] flex items-center justify-center mt-0.5">
-                        <Check className="w-3 h-3 text-[#80e01a]" />
-                      </div>
-                      <span className="text-gray-300 text-sm md:text-base leading-relaxed">
-                        {benefit}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Process Card */}
-              <div className="bg-[#111] border border-white/10 rounded-[2rem] p-8 md:p-10">
-                <h3 className="text-2xl font-bold mb-8">Our Process</h3>
-                <div className="space-y-0">
-                  {processSteps.map((step, idx) => (
-                    <ProcessStep key={idx} {...step} />
-                  ))}
-                </div>
+        {/* Capabilities */}
+        <section className="gp-section">
+          <div className="gp-inner">
+            <div className="gp-head goods-reveal">
+              <div>
+                <span className="gp-eyebrow"><Asterisk /> What we do</span>
+                <h2 className="gp-h2">Our <em>Capabilities</em></h2>
               </div>
             </div>
+            <div className="gp-grid gp-grid-3">
+              {offerings.map((item, idx) => (
+                <article key={item.title} className="gp-card goods-reveal" style={{ transitionDelay: `${idx * 80}ms` }}>
+                  <div className="gp-card-num">
+                    <span>[{String(idx + 1).padStart(2, "0")}]</span>
+                    <span className="gp-card-icon">{item.icon}</span>
+                  </div>
+                  <h3 className="gp-h3">{item.title}</h3>
+                  <p className="gp-muted">{item.description}</p>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* --- Recent Work Section --- */}
-        <div className="mb-32">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-6">
-              Results That Speak
-            </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              Real estate, coaching, and high-ticket services. We deliver
-              pipelines, not just leads.
-            </p>
+        {/* Quality Over Quantity */}
+        <section className="gp-section gp-dark">
+          <div className="gp-inner gp-split">
+            <div className="goods-reveal">
+              <span className="gp-eyebrow"><Asterisk /> Why choose us</span>
+              <h2 className="gp-h2">
+                <Users size={44} style={{ display: "inline", verticalAlign: "middle", color: "var(--goods-lime)" }} /> Quality Over{" "}
+                <span className="gp-tilt">Quantity</span>
+              </h2>
+            </div>
+            <ul className="gp-list goods-reveal">
+              {benefits.map((benefit) => (
+                <li key={benefit}>{benefit}</li>
+              ))}
+            </ul>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {recentWork.map((work, idx) => (
-              <RecentWorkCard key={idx} work={work} />
-            ))}
-          </div>
-        </div>
+        </section>
 
-        {/* --- Testimonials Section --- */}
-        <div className="mb-32 bg-[#111] border border-white/10 rounded-[3rem] p-8 md:p-16 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 mix-blend-overlay"></div>
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 relative z-10">
-            Client Feedback
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
-            {testimonials.map((testimonial, idx) => (
-              <TestimonialCard key={idx} testimonial={testimonial} />
-            ))}
+        {/* Process */}
+        <section className="gp-section gp-gridbg">
+          <div className="gp-inner">
+            <div className="gp-head goods-reveal">
+              <div>
+                <span className="gp-eyebrow"><Asterisk /> How it works</span>
+                <h2 className="gp-h2">Our <em>Process</em></h2>
+              </div>
+            </div>
+            <div className="gp-grid gp-grid-4">
+              {processSteps.map((step, idx) => (
+                <article key={step.title} className="gp-card goods-reveal" style={{ transitionDelay: `${idx * 80}ms` }}>
+                  <div className="gp-card-num">
+                    <span>[{String(idx + 1).padStart(2, "0")}]</span>
+                    <span className="gp-card-icon">{step.icon}</span>
+                  </div>
+                  <h3 className="gp-h3">{step.title}</h3>
+                  <p className="gp-muted">{step.description}</p>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* --- FAQ Section --- */}
-        <div className="max-w-3xl mx-auto mb-32">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            Frequently Asked Questions
-          </h2>
-          <div className="bg-[#111] border border-white/10 rounded-2xl p-6 md:p-8">
-            {faqs.map((faq, index) => (
-              <FAQItem
-                key={index}
-                question={faq.question}
-                answer={faq.answer}
-                isOpen={openFaqIndex === index}
-                onClick={() =>
-                  setOpenFaqIndex(openFaqIndex === index ? null : index)
-                }
-              />
-            ))}
+        {/* Results */}
+        <section className="gp-section">
+          <div className="gp-inner">
+            <div className="gp-head gp-head-center goods-reveal">
+              <span className="gp-eyebrow"><Asterisk /> Recent wins</span>
+              <h2 className="gp-h2">Results That <em>Speak</em></h2>
+              <p className="gp-lead">
+                Real estate, coaching, and high-ticket services. We deliver pipelines, not just leads.
+              </p>
+            </div>
+            <div className="gp-grid gp-grid-3">
+              {recentWork.map((work, idx) => (
+                <div key={work.title} className="gp-media-card goods-reveal" style={{ transitionDelay: `${idx * 80}ms` }}>
+                  <img src={work.image} alt={work.title} loading="lazy" />
+                  <div className="gp-media-caption">
+                    <div>
+                      <h3>{work.title}</h3>
+                      <p>{work.result}</p>
+                    </div>
+                    <span className={`product-tag ${idx % 2 ? "staff-tag" : ""}`}>{work.category}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* --- Final CTA --- */}
-        <div className="text-center mb-20">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">
-            Ready to fill your calendar?
-          </h2>
-          <p className="text-gray-400 mb-10">
-            Let's build a predictable lead generation engine for your business.
-          </p>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="px-12 py-5 bg-[#80e01a] text-black text-lg font-bold uppercase rounded-full shadow-[0_0_40px_rgba(128,224,26,0.4)] hover:shadow-[0_0_60px_rgba(128,224,26,0.6)] transition-all duration-300"
-          >
-            Start Generating Leads
-          </motion.button>
-        </div>
+        {/* Testimonials */}
+        <section className="gp-section gp-dark">
+          <div className="gp-inner">
+            <div className="gp-head gp-head-center goods-reveal">
+              <span className="gp-eyebrow"><Asterisk /> In their words</span>
+              <h2 className="gp-h2">Client <em>Feedback</em></h2>
+            </div>
+            <div className="gp-grid gp-grid-3">
+              {testimonials.map((t, idx) => (
+                <figure key={t.author} className="gp-card goods-reveal" style={{ transitionDelay: `${idx * 80}ms`, display: "flex", flexDirection: "column", gap: 24 }}>
+                  <Quote size={28} style={{ color: "var(--goods-lime)" }} />
+                  <blockquote className="gp-lead" style={{ fontSize: 17 }}>&quot;{t.quote}&quot;</blockquote>
+                  <figcaption style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: 14 }}>
+                    <img src={t.avatar} alt={t.author} style={{ width: 48, height: 48, borderRadius: "50%", objectFit: "cover" }} />
+                    <div>
+                      <strong style={{ fontWeight: 600 }}>{t.author}</strong>
+                      <p className="gp-muted" style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: ".06em" }}>{t.role}</p>
+                    </div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="gp-section">
+          <div className="gp-inner" style={{ maxWidth: 900 }}>
+            <div className="gp-head gp-head-center goods-reveal">
+              <span className="gp-eyebrow"><Asterisk /> FAQ</span>
+              <h2 className="gp-h2">Frequently Asked <em>Questions</em></h2>
+            </div>
+            <div className="goods-reveal">
+              {faqs.map((faq, index) => (
+                <div key={faq.question} className={`gp-acc-item ${openFaqIndex === index ? "open" : ""}`}>
+                  <button
+                    className="gp-acc-q"
+                    aria-expanded={openFaqIndex === index}
+                    onClick={() => setOpenFaqIndex(openFaqIndex === index ? null : index)}
+                  >
+                    {faq.question}
+                    <span className="gp-acc-icon"><Plus size={16} /></span>
+                  </button>
+                  {openFaqIndex === index && <p className="gp-acc-a">{faq.answer}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <GoodsCta
+          eyebrow="Let's talk"
+          title="Ready to fill your"
+          accent="calendar?"
+          text="Let's build a predictable lead generation engine for your business."
+          action={{ label: "Start Generating Leads", href: callLink }}
+        />
       </main>
       <Footer />
     </div>

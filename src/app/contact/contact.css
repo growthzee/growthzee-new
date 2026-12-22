@@ -1,0 +1,27 @@
+.contact-value { display: block; margin-top: 18px; font-size: 15px; font-weight: 600; }
+.contact-layout { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; align-items: start; }
+.contact-form-card { padding: 40px; }
+.contact-form-card:hover, .contact-side .gp-card:hover { transform: none; }
+.contact-form { display: grid; gap: 18px; margin-top: 28px; }
+.contact-submit { height: 52px; width: 100%; justify-content: center; }
+.contact-side { display: grid; gap: 12px; }
+.contact-info { display: grid; gap: 16px; margin-top: 20px; }
+.contact-info li { display: flex; gap: 14px; align-items: flex-start; }
+.contact-info .gp-card-icon { width: 40px; height: 40px; margin: 0; flex-shrink: 0; }
+.contact-info .gp-card-icon svg { width: 18px; height: 18px; }
+.contact-info h4 { font-size: 15px; font-weight: 600; }
+.contact-info p { margin-top: 2px; }
+.contact-hours { margin-top: 16px; }
+.contact-hours > div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 14px; border-bottom: 1px solid color-mix(in oklab, var(--goods-ink) 12%, transparent); }
+.contact-hours > div:last-child { border-bottom: 0; }
+.contact-hours span { opacity: .65; }
+.contact-hours strong { font-weight: 600; }
+.contact-closed { padding: 0 10px; border-radius: 4px; background: var(--goods-lime); }
+.contact-socials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 18px; }
+.contact-socials .gz-b { justify-content: center; gap: 8px; }
+@media (max-width: 1000px) {
+  .contact-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .contact-form-card { padding: 24px; }
+}

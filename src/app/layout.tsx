@@ -1,5 +1,5 @@
 import type { Metadata } from "next"; // Added Metadata type
-import { Roboto_Mono, Inter, Jost, Poppins } from "next/font/google";
+import { Roboto_Mono, Inter, Jost, Poppins, Manrope } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import ZoomInfoTracking from "@/components/ZoomInfoTracking";
@@ -35,6 +35,12 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
+const manrope = Manrope({
+  weight: ["400", "500", "600", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-manrope",
+});
+
 export default function RootLayout({
   children,
 }: {
@@ -43,7 +49,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${robotoMono.variable} ${jost.variable} ${inter.variable} ${poppins.variable}`}
+      className={`${robotoMono.variable} ${jost.variable} ${inter.variable} ${poppins.variable} ${manrope.variable}`}
     >
       <body>
         {/* Meta Pixel Code */}

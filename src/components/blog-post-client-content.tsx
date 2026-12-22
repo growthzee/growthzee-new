@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
+import { GoodsCta, PageCover, callLink } from "@/components/goods";
 import { ChevronLeft } from "lucide-react";
 import { useState } from "react";
 import type { BlogPost } from "@/lib/blog";
@@ -42,50 +42,48 @@ export function BlogPostClientContent({ post }: BlogPostClientContentProps) {
     setImageLoading(false);
   };
 
+  const byline = `By ${post.author} on ${new Date(
+    post.publishedAt || post.createdAt || ""
+  ).toLocaleDateString()}`;
+
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8 }}
-      className="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-[20px] shadow-xl"
-    >
-      <Link
-        href="/blogs"
-        className="inline-flex items-center text-[#666666] hover:text-[#7A41F2] transition-colors mb-8"
-      >
-        <ChevronLeft className="h-5 w-5 mr-2" />
-        Back to Blogs
-      </Link>
-      <div className="mb-8">
-        <h1 className="text-4xl md:text-5xl font-heading text-[#171717] mb-4 leading-tight">
-          {post.title}
-        </h1>
-        <p className="text-sm text-[#666666]">
-          By {post.author} on{" "}
-          {new Date(
-            post.publishedAt || post.createdAt || ""
-          ).toLocaleDateString()}
-        </p>
-      </div>
-      <div className="relative w-full h-64 md:h-96 mb-8 rounded-lg overflow-hidden">
-        {imageLoading && (
-          <div className="absolute inset-0 bg-gray-200 animate-pulse flex items-center justify-center">
-            <div className="text-gray-400">Loading image...</div>
-          </div>
-        )}
-        <img
-          src={getImageSrc() || "/placeholder.svg"}
-          alt={post.title}
-          className="w-full h-full object-cover rounded-lg"
-          onError={handleImageError}
-          onLoad={handleImageLoad}
-          style={{ display: imageLoading ? "none" : "block" }}
-        />
-      </div>
-      <div
-        className="prose prose-lg dark:prose-invert max-w-none text-[#666666]"
-        dangerouslySetInnerHTML={{ __html: post.content }}
+    <>
+      <PageCover
+        kicker="Blog"
+        breadcrumb="GrowthZee / Blogs"
+        clip={1} variant="split"
+        title={post.title}
+        description={byline}
+        primary={{ label: "Book a free call", href: callLink }}
+        secondary={{ label: "All articles", href: "/blogs" }}
       />
-    </motion.article>
+      <section className="gp-section">
+        <article className="blogs-article">
+          <Link href="/blogs" className="gz-b gz-b-ghost blogs-back">
+            <ChevronLeft size={16} />
+            Back to Blogs
+          </Link>
+          <div className="blogs-article-head goods-reveal">
+            <h1 className="gp-h2">{post.title}</h1>
+            <p className="gp-muted">{byline}</p>
+          </div>
+          <div className="blogs-article-cover goods-reveal">
+            {imageLoading && <div className="blogs-card-loading">Loading image...</div>}
+            <img
+              src={getImageSrc() || "/placeholder.svg"}
+              alt={post.title}
+              onError={handleImageError}
+              onLoad={handleImageLoad}
+              style={{ display: imageLoading ? "none" : "block" }}
+            />
+          </div>
+          <div
+            className="prose prose-lg max-w-none blogs-prose"
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
+        </article>
+      </section>
+      <GoodsCta title="Liked this read?" accent="Let's grow together." />
+    </>
   );
 }

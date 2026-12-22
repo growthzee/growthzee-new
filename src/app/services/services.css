@@ -1,0 +1,46 @@
+.services-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.services-preview-icon,
+.services-card-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 12px;
+  border-radius: 999px;
+  background: var(--goods-lime);
+}
+
+.services-card-icon {
+  margin: 8px 0 20px;
+}
+
+.services-preview-num {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.services-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.services-card {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.services-card .services-tags {
+  margin-top: auto;
+  padding-top: 16px;
+}
