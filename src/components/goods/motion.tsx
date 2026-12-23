@@ -8,6 +8,8 @@ const clips = Array.from({ length: 8 }, (_, i) => ({
   poster: `/home/poster-${i}.jpg`,
 }));
 
+export type MediaClip = { video: string; poster: string; mobileVideo?: string };
+
 type MotionState = { enabled: boolean; initialized: boolean };
 let state: MotionState = { enabled: false, initialized: false };
 const listeners = new Set<() => void>();
@@ -54,8 +56,8 @@ export function MotionToggle({ className = "" }: { className?: string }) {
   );
 }
 
-export function ReferenceMedia({ index, className = "", alt }: { index: number; className?: string; alt: string }) {
-  const clip = clips[index % clips.length] ?? clips[0];
+export function ReferenceMedia({ index = 0, source, className = "", alt }: { index?: number; source?: MediaClip; className?: string; alt: string }) {
+  const clip: MediaClip = source ?? clips[index % clips.length] ?? clips[0];
   const { enabled, initialized } = useMotion();
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -84,6 +86,12 @@ export function ReferenceMedia({ index, className = "", alt }: { index: number; 
 
   const load = near && initialized && (enabled || ready) && !failed;
   const play = load && enabled && visible;
+  // load only turns true in the browser, so matchMedia is safe here
+  const videoSrc = load
+    ? clip.mobileVideo && window.matchMedia("(max-width: 767px)").matches
+      ? clip.mobileVideo
+      : clip.video
+    : undefined;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -100,7 +108,7 @@ export function ReferenceMedia({ index, className = "", alt }: { index: number; 
       <img src={clip.poster} alt="" loading={className.includes("cover") ? "eager" : "lazy"} />
       <video
         ref={videoRef}
-        src={load ? clip.video : undefined}
+        src={videoSrc}
         poster={clip.poster}
         className={ready && !failed ? "is-ready" : ""}
         muted

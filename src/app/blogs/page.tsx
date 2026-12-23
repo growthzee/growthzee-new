@@ -3,7 +3,10 @@ import { ClientNavbar } from "@/components/client-navbar";
 import { ClientFooter } from "@/components/client-footer";
 import { ClientBlogWrapper } from "@/components/client-blog-wrapper";
 import { BlogsHero } from "@/components/blogs-hero";
+import { buildMetadata, pageSeo } from "@/lib/seo";
 import "./blogs.css";
+
+export const metadata = buildMetadata(pageSeo.blogs);
 
 // Force dynamic rendering to prevent static generation issues
 export const dynamic = "force-dynamic";

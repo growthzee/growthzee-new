@@ -1,14 +1,18 @@
 import type { Metadata } from "next"; // Added Metadata type
 import { Roboto_Mono, Inter, Jost, Poppins, Manrope } from "next/font/google";
 import Script from "next/script";
+import { OG_IMAGE, SITE_NAME, SITE_URL, pageSeo } from "@/lib/seo";
 import "./globals.css";
 import ZoomInfoTracking from "@/components/ZoomInfoTracking";
 
 // Define your SEO Metadata here
 export const metadata: Metadata = {
-  title: "GrowthZee | Best Digital Marketing Company in India",
-  description:
-    "Best digital marketing company in India delivering SEO, social media, PPC, and growth-driven strategies to boost your brand visibility and online sales.",
+  // Defaults for any page without its own entry in src/lib/seo.ts
+  metadataBase: new URL(SITE_URL),
+  title: pageSeo.home.title,
+  description: pageSeo.home.description,
+  openGraph: { type: "website", siteName: SITE_NAME, images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE] },
 };
 
 const robotoMono = Roboto_Mono({

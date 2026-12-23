@@ -95,6 +95,13 @@
 .reference-media video.is-ready { opacity: 1; }
 .cover-film { position: absolute; inset: 0; aspect-ratio: auto; }
 .cover-film img, .cover-film video { object-position: center; }
+/* Homepage banner: raised so the ring clears the headline; tint matches the video's edges */
+.goods-cover > .cover-film { background: #e4ffe0; }
+.goods-cover > .cover-film img, .goods-cover > .cover-film video { top: -9%; mask-image: linear-gradient(#000 88%, transparent); }
+@media (max-width: 767px) {
+  .goods-cover > .cover-film img, .goods-cover > .cover-film video { top: 56px; height: 44%; }
+  .goods-cover > .cover-film + .cover-shade { background: linear-gradient(180deg, transparent 30%, oklch(.16 .01 140 / 82%) 52%, oklch(.12 .01 140 / 94%)); }
+}
 .cover-shade { position: absolute; inset: 0; background: var(--goods-shade); pointer-events: none; }
 .cover-kicker { position: absolute; top: 100px; left: 32px; font-size: 12px; background: var(--goods-ink); padding: 6px 10px; border-radius: 3px; }
 .cover-copy { position: absolute; left: 32px; bottom: 58px; max-width: 640px; }

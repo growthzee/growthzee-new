@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ClientNavbar } from "@/components/client-navbar";
 import { ClientFooter } from "@/components/client-footer";
 import { BlogPostClientContent } from "@/components/blog-post-client-content";
+import { buildMetadata, pageSeo } from "@/lib/seo";
 import "../blogs.css";
 
 interface BlogPostPageProps {
@@ -32,15 +33,14 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
     };
   }
 
-  return {
-    title: post.title,
-    description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      images: post.coverImage ? [post.coverImage] : [],
-    },
-  };
+  return buildMetadata({
+    path: `/blogs/${slug}`,
+    title: `${post.title.trim()} | GrowthZee`,
+    description: post.excerpt || pageSeo.blogs.description,
+    // Posts without a real cover image share the default GrowthZee image
+    image: post.coverImage?.includes("placeholder") ? null : post.coverImage,
+    type: "article",
+  });
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {

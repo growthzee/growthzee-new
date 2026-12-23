@@ -22,6 +22,12 @@ const plans: RailItem[] = [
 
 const channels = ["Meta Ads", "Google Ads", "Shopify", "Amazon", "Flipkart", "Reels & Content", "SEO"];
 
+const heroVideo = {
+  video: "/home/hero-banner.mp4",
+  mobileVideo: "/home/hero-banner-mobile.mp4",
+  poster: "/home/hero-banner.jpg",
+};
+
 export default function GrowthHome() {
   const [category, setCategory] = useState(0);
 
@@ -40,7 +46,7 @@ export default function GrowthHome() {
 
         <main>
           <section id="top" className="goods-cover">
-            <ReferenceMedia index={2} className="cover-film" alt="Spinning gallery of brand creatives" />
+            <ReferenceMedia source={heroVideo} className="cover-film" alt="Spinning gallery of GrowthZee ad creatives" />
             <div className="cover-shade" />
             <div className="cover-kicker">Independent growth agency. Extraordinary energy.</div>
             <div className="cover-copy">
