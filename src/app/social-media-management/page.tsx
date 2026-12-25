@@ -327,7 +327,7 @@ export default function SocialAndUGC() {
           clip={6} variant="phone"
           primary={{ label: "Download SMM Offer", href: "/Growthzee_SMM_Offer.pdf" }}
           secondary={{ label: "Explore Video Reels", href: "#video-portfolio" }}
-          feature={{ title: "Social Media Plans", subtitle: "From ₹9,999 / month", href: "/packages", clip: 5, tag: "Plans" }}
+          feature={{ title: "Social Media Plans", subtitle: "From ₹14,999 / month", href: "/packages", clip: 5, tag: "Plans" }}
         />
 
         {/* --- HERO STATS + INTERACTIVE MOCKUP --- */}

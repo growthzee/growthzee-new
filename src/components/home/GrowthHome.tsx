@@ -3,18 +3,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Asterisk, Bell, MoveUpRight, Sparkles } from "lucide-react";
-import { GoodsFooter, GoodsHeader, ProductRail, ReferenceMedia, callLink, type RailItem } from "@/components/goods";
+import { GoodsFooter, GoodsHeader, ProductRail, ReferenceMedia, callLink, serviceClips, type RailItem } from "@/components/goods";
 
-const services: RailItem[] = [
+const serviceList: RailItem[] = [
   { name: "Performance Marketing", category: "Paid growth", clip: 3, tag: "Most booked", href: "/performance-marketing" },
-  { name: "Social Media Handling (Organic)", category: "Content & community", clip: 2, tag: "From ₹9,999", href: "/social-media-management", blue: true },
+  { name: "Social Media Handling (Organic)", category: "Content & community", clip: 2, tag: "From ₹14,999", href: "/social-media-management", blue: true },
   { name: "Website & Web Design", category: "Design & build", clip: 1, tag: "Explore", href: "/website-design" },
   { name: "SEO Optimization", category: "Organic search", clip: 4, tag: "Explore", href: "/seo", blue: true },
   { name: "Ecommerce Management", category: "Stores & marketplaces", clip: 7, tag: "Explore", href: "/ecommerce-management" },
 ];
 
+const services = serviceList.map((s) => ({ ...s, source: serviceClips[s.href] }));
+
 const plans: RailItem[] = [
-  { name: "Social Media Plans", category: "From ₹9,999 / month", clip: 3, tag: "View plans", href: "/packages" },
+  { name: "Social Media Plans", category: "From ₹14,999 / month", clip: 3, tag: "View plans", href: "/packages" },
   { name: "Performance Plans", category: "Meta, Google & marketplaces", clip: 5, tag: "View plans", href: "/packages" },
   { name: "Growth Suite", category: "Ad creative plans", clip: 6, tag: "View plans", href: "/packages" },
   { name: "Standalone Services", category: "Listings, A+ content, tracking", clip: 0, tag: "View plans", href: "/packages" },
@@ -69,7 +71,7 @@ export default function GrowthHome() {
               <ReferenceMedia index={4} alt="Social Media Plans preview" />
               <div>
                 <span>Social Media Plans</span>
-                <small>From ₹9,999 / month</small>
+                <small>From ₹14,999 / month</small>
               </div>
               <span className="product-tag staff-tag">New</span>
               <ArrowUpRight />
@@ -93,7 +95,7 @@ export default function GrowthHome() {
             <div className="landed-grid">
               {[services[0], services[1]].map((s, i) => (
                 <Link href={s.href} className="landed-item goods-reveal" key={s.name}>
-                  <ReferenceMedia index={i === 0 ? 1 : 7} alt={s.name} />
+                  <ReferenceMedia index={s.clip} source={s.source} alt={s.name} />
                   <span className="creator-credit">
                     <span className="avatar-letter">GZ</span>
                     GrowthZee {i === 0 ? "Performance" : "Social"} Team
@@ -141,7 +143,7 @@ export default function GrowthHome() {
                 ))}
               </div>
               <div className="category-preview">
-                <ReferenceMedia key={category} index={[3, 4, 2, 5, 7][category] ?? 3} alt={`${services[category].name} preview`} />
+                <ReferenceMedia key={category} index={services[category].clip} source={services[category].source} alt={`${services[category].name} preview`} />
                 <p>{previewLines[category]}</p>
                 <Link href={services[category].href}>
                   Take a closer look

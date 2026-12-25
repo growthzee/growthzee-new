@@ -5,12 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Asterisk, ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 import { whatsappLink } from "@/lib/whatsapp";
-import { MotionToggle, ReferenceMedia, useRevealAll } from "./motion";
+import { MotionToggle, ReferenceMedia, useRevealAll, type MediaClip } from "./motion";
 import { HelpWidget } from "./HelpWidget";
 import "@/app/goods.css";
 import "@/app/goods-kit.css";
 import "@/app/goods-hero.css";
 
+export { serviceClips } from "./service-clips";
 export { MotionToggle, ReferenceMedia, useMotion, useRevealAll } from "./motion";
 
 export const callLink = whatsappLink(
@@ -391,7 +392,7 @@ export function PageCover({
   );
 }
 
-export type RailItem = { name: string; category: string; clip: number; tag: string; href: string; blue?: boolean };
+export type RailItem = { name: string; category: string; clip: number; source?: MediaClip; tag: string; href: string; blue?: boolean };
 
 export function ProductRail({ items, label }: { items: RailItem[]; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -445,7 +446,7 @@ export function ProductRail({ items, label }: { items: RailItem[]; label: string
       <div ref={ref} className="product-rail">
         {[...items, ...items].map((p, i) => (
           <Link href={p.href} className="product-card" key={`${p.name}-${i}`}>
-            <ReferenceMedia index={p.clip} alt={p.name} />
+            <ReferenceMedia index={p.clip} source={p.source} alt={p.name} />
             <div className="product-caption">
               <div>
                 <h3>{p.name}</h3>

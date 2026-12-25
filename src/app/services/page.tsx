@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Asterisk, MoveUpRight, Sparkles } from "lucide-react";
-import { GoodsCta, PageCover, ProductRail, ReferenceMedia, callLink, type RailItem } from "@/components/goods";
+import { GoodsCta, PageCover, ProductRail, ReferenceMedia, callLink, serviceClips, type RailItem } from "@/components/goods";
 import "./services.css";
 
 // --- Main Services Data ---
@@ -146,6 +146,7 @@ const railItems: RailItem[] = servicesData.map((s, i) => ({
   name: s.title,
   category: s.tags[0],
   clip: clips[i % clips.length],
+  source: serviceClips[s.link],
   tag: s.id,
   href: s.link,
   blue: i % 2 === 1,
@@ -200,7 +201,7 @@ export default function ServicesPage() {
             ))}
           </div>
           <div className="category-preview">
-            <ReferenceMedia key={active} index={clips[active % clips.length]} alt={`${current.title} preview`} />
+            <ReferenceMedia key={active} index={clips[active % clips.length]} source={serviceClips[current.link]} alt={`${current.title} preview`} />
             <div className="services-preview-head">
               <span className="services-preview-icon">{current.icon}</span>
               <span className="services-preview-num">[{current.id}]</span>

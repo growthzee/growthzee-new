@@ -30,7 +30,7 @@ export const pageSeo = {
     path: "/packages",
     title: "Digital Marketing Packages & Pricing | GrowthZee",
     description:
-      "Compare GrowthZee packages for social media, performance marketing and ad creatives. Social media management plans start at ₹9,999 per month.",
+      "Compare GrowthZee packages for social media, performance marketing and ad creatives. Social media management plans start at ₹14,999 per month.",
   },
   portfolio: {
     path: "/portfolio",

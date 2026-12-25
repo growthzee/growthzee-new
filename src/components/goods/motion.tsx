@@ -8,7 +8,7 @@ const clips = Array.from({ length: 8 }, (_, i) => ({
   poster: `/home/poster-${i}.jpg`,
 }));
 
-export type MediaClip = { video: string; poster: string; mobileVideo?: string };
+export type MediaClip = { video: string; poster: string; mobileVideo?: string; containOn?: string };
 
 type MotionState = { enabled: boolean; initialized: boolean };
 let state: MotionState = { enabled: false, initialized: false };
@@ -104,7 +104,7 @@ export function ReferenceMedia({ index = 0, source, className = "", alt }: { ind
   }, [play]);
 
   return (
-    <div ref={frameRef} className={`reference-media ${className}`} role="img" aria-label={alt}>
+    <div ref={frameRef} className={`reference-media ${clip.containOn ? "media-contain" : ""} ${className}`} style={clip.containOn ? { background: clip.containOn } : undefined} role="img" aria-label={alt}>
       <img src={clip.poster} alt="" loading={className.includes("cover") ? "eager" : "lazy"} />
       <video
         ref={videoRef}
