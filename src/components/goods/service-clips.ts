@@ -9,6 +9,7 @@ const clip = (name: string): MediaClip => ({
 export const serviceClips: Record<string, MediaClip> = {
   "/performance-marketing": clip("performance"),
   "/social-media-management": clip("social"),
+  "/ecommerce-management": clip("ecommerce"),
   // Wide clips with text near the edges: show the whole frame on a matching background
   "/website-design": { ...clip("website"), containOn: "#edf2ee" },
   "/seo": { ...clip("seo"), containOn: "#ebebeb" },

@@ -71,7 +71,8 @@ export default function AboutUsPage() {
       <PageCover
         kicker="About us"
         breadcrumb="GrowthZee / About"
-        clip={6} variant="inline"
+        source={{ video: "/home/about-us.mp4", poster: "/home/about-us.jpg" }}
+        variant="split"
         title={
           <>
             We Are <em>Passionate Creators</em> Dedicated to Bringing Your <em>Vision</em> to Life.

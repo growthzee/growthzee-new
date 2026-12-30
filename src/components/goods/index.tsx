@@ -173,6 +173,7 @@ export function PageCover({
   title,
   description,
   clip = 2,
+  source,
   primary,
   secondary,
   feature,
@@ -183,6 +184,8 @@ export function PageCover({
   title: ReactNode;
   description?: ReactNode;
   clip?: number;
+  /** Custom video used instead of clip (split layout only) */
+  source?: MediaClip;
   primary?: CoverAction;
   secondary?: CoverAction;
   feature?: CoverFeature;
@@ -203,7 +206,7 @@ export function PageCover({
       <section id="top" className="gh gh-split">
         {copy("light")}
         <div className="gh-split-media">
-          <ReferenceMedia index={clip} alt="" />
+          <ReferenceMedia index={clip} source={source} alt="" />
           <span className="gh-badge"><Asterisk /></span>
           <FeatureChip feature={feature} className="gh-split-chip" />
         </div>
